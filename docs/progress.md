@@ -56,8 +56,8 @@ staff readings new to game 2 (Cel Painting, Cel Special Effects, Backgrounds) ar
 - Battle radio: not yet seen with a real voice in a real battle (jumps land in story scenes first; the
   training only uses its own voice file). Worth a look in the user's playthrough.
 - Jumping straight into some mid-chapter scenes (b07_01_h, b07_02_b, b10_05_b) stalls on a black or still
-  screen on the test disc (a jump-tool limit, not the translation: the same happens with the pages
-  untouched). Normal play is unaffected as far as tested.
+  screen on the test disc. Probably a limit of the jump tool (those scenes expect state from the scenes
+  before them), but NOT yet checked against an untranslated disc: to check in a real playthrough.
 - Place cards uen/area_b* kept (they already have the game's English line), as in game 1.
 
 **Next**
