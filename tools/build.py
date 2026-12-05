@@ -245,7 +245,7 @@ def centred(lines):
 
 
 PACKED = {"dat/organize.dat"}      # files with menus that pack letters by width (entext.SPACES)
-STEPS = [("title2", "title packets changed"), ("picwords", "picture words drawn"),
+STEPS = [("title2", "title packets changed"), ("picwords", "picture words drawn"), ("goglow", "game over glow drawn"),
          ("picwords:apply_shared", "button-sheet copies changed"),
          ("tutopages", "training pages drawn"),
          ("banners2", "mission banners drawn"),

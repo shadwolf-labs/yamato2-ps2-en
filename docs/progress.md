@@ -1,5 +1,22 @@
 # Progress (game 2)
 
+## 2026-12-05 (picture sweep, asked by the user)
+**Finished**
+- Every texture of every picture file (.vrm/.pac) drawn after translation and looked at (tools/sweep.py;
+  captures/sweep 45 pages, captures/sweep_new 18 pages for 8-bit pictures the first pass misread as noise).
+- Fixed the Japanese still drawn: Game Over glow line (space and ground combat), the ground-combat Game Over
+  line itself, ground-combat HUD words OPTIONS / Covering / NEXT (DECISIONS 20). Preview
+  captures/sweep_fix; test_j.iso rebuilt, isocheck OK, all six changed pictures found on the disc and no old
+  Japanese copy left. Not seen on screen: Game Over needs a lost battle, the HUD words are drawn by code.
+
+**Learned**
+- Many "32-bit" entries are 8-bit swizzled pictures (2W x 2H) rather than packed 4-bit ones: sweep.py picks
+  the reading with the least pixel noise.
+- Japanese kept on purpose: scenery (sake bottles, wall signs, Okita's plaque), logos, copyright (DECISIONS 20).
+
+**Next** unchanged: play-through + ear check, SLPS-25162 patch, release (ask first). In the play-through,
+look at the Game Over screens and the ground-combat HUD.
+
 ## 2026-12-05 (overnight, unattended)
 **Finished** (all on the test disc; "seen" = checked in PCSX2 screenshots)
 - Title screen: English subtitle, menu words, OPTIONS, "Translation by shadwolf-labs" (seen).

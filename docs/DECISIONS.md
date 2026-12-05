@@ -68,3 +68,19 @@ pointer line); the mansion's address = "Earth Federation Government, Far East Di
 Minister's Residence / Metropolis Ward 42, B-13" (glossary: 内務長官 = the Interior Minister). 2F/1F/B1/
 Sewer/EXIT were already English. Jumping to the map scenes stalls, so they were checked by making b01_30_b
 load each map (test switch YM_HMMSWAP): captures/m8/map7, map8. Reverse: empty MAPS.
+
+## 20. Picture sweep leftovers (2026-12-05)
+A full sweep of every texture of every .vrm/.pac after the build's picture steps (tools/sweep.py, contact
+sheets in captures/sweep, captures/sweep_new) found Japanese still drawn in three places; fixed:
+- Game Over glow: the soft "-作戦失敗-" line behind the sharp one (8-bit picture 0x1BC0 of gameover.vrm and
+  hefego.vrm) is redrawn from the English sharp line (tools/goglow.py). Reverse: remove ("goglow", ...) from STEPS.
+- Ground-combat Game Over (dat/hgameove.dat, vrm/hefego.vrm): sharp line and the four single pieces, same
+  English as the space Game Over (script/pictures/hgameove.tsv). Reverse: delete that file.
+- Ground-combat HUD sheet hmenyu00.vrm: オプション = "OPTIONS", 援護中 = "Covering", △次へ = "△ NEXT"
+  (script/pictures/hmenu_go.tsv). No packet on the disc cuts these: the program draws them itself, so not
+  seen on screen yet. Reverse: delete that file.
+Kept as scenery (painted into 3D rooms, like game 1's kept props): the sake bottles/crates 大酒 (em01400),
+wall signs 第一 安全 "Safety First" and 南部重工業 "Nanbu Heavy Industries" (em01200/em01300), the 沖田十三
+name on Okita's plaque (em02100/em02500; its English lines are already the game's), the 宇宙戦艦ヤマト logos,
+the title screen's unused 総設定/原作 pieces and the copyright line, doiefe sound effects (14). Reverse:
+add specs for them (they are ordinary 8-bit textures: a tool like goglow.py would be needed).

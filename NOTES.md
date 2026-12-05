@@ -86,3 +86,13 @@ Same BEC engine as game 1: read ../Game 1/NOTES.md for the formats. Only what di
   every 10 px; overlays: 0 brightest .. 13, 14 see-through (tools/hmmpages.py). Scenes: b01_27-31_b
   (controls), b07_62_b (Caution), maps hmm02_0 (b07_02_b, black when jumped to directly) and hmm03_0
   (b10_05_b).
+
+## Picture sweep (tools/sweep.py) and Game Over layers
+- psm 0 "32-bit" entries hold one of: a true 32-bit picture, a packed 4-bit one (2W x 4H, vrm.unswizzle4) or
+  an 8-bit swizzled one (2W x 2H, vrm.swz8_index, 256-colour palette): pick the reading with least noise.
+- gameover.vrm / hefego.vrm: sharp "-作戦失敗-" on the 4-bit sheet 0x2040 rows 114-154 (2-px strips at
+  x -124..124, y -20..20); glow on the 8-bit 0x1BC0 uv (2,2)-(252,56) at x -132..118, y -27..27. Glow pixel =
+  sheet pixel + (8, -105); original glow = Gaussian blur r 3 x 1.8 of the sharp line (tools/goglow.py).
+  hgameove.dat (ground combat) uses hefego.vrm, whose 0x2040 sheet is identical at those spots.
+- hmenyu00.vrm (ground-combat HUD, loaded by hmenu_tl and hm0-7): オプション (1bc0 163,19-255,37), 援護中
+  (1bc0 77,191-134,209), 次へ (1cc0 216,0-256,18) are cut by no packet in the disc files: drawn by code.

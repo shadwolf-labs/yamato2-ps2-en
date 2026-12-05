@@ -50,6 +50,7 @@ SCREENS = {     # game 2 (the program's own stale table names other copies of ml
     "omake": ("dat/omake.dat@1671", "vrm/omake200.vrm"),
     "omake3": ("dat/omake.dat@1671", "vrm/omake300.vrm"),
     "gameover": ("dat/gameover.dat", "vrm/gameover.vrm"),
+    "hgameove": ("dat/hgameove.dat", "vrm/hefego.vrm"),      # ground-combat Game Over (same sheet)
     "smap_b": ("dat/smap_b.dat", "vrm/chizu02.vrm"),
     "smap_c": ("dat/smap_c.dat", "vrm/chizu03.vrm"),
     "mstart": ("dat/mstart.dat", "vrm/memori01.vrm"),
