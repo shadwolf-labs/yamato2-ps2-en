@@ -24,4 +24,5 @@
 **Next**
 - Check menus, save list, star map, ground-combat screens and the r00 reinforcement scenes in PCSX2.
 - Title screen, picture captions, movie subtitles, battle radio subtitles (PLAN milestones 5-8).
-- Decisions for the user: see PLAN.md.
+- User answered all five decisions (PLAN.md). Still needed from the user: the regular edition
+  (SLPS-25162) disc image, to make and test its patch.

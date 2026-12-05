@@ -3,8 +3,8 @@
 Game 1's decisions (../Game 1/docs/DECISIONS.md) carry over unless listed here. Each says how to reverse it.
 
 1. **KAME.INF filler space used for grown archives.** The disc is full; KAME.INF is filler never read by the
-   program. Reverse: none possible without shrinking text; ask the user to confirm (see PLAN).
-2. **Proposed English title "Counterattack of the Dark Nebula Empire"** (暗黒星団帝国の逆襲), used in the
+   program. Approved by the user 2026-12-04.
+2. **Proposed English title "Counterattack of the Dark Nebula Empire"** (暗黒星団帝国の逆襲), approved by the user 2026-12-04; used in the
    carry-over and memory-card messages. Reverse: replace the phrase in script/en/menus.json and mceed.json.
 3. **Game 1's English reused for identical Japanese** (tools/reuse_game1.py -> script/en/game1.json, 1,358
    messages). Reverse: delete game1.json and translate those messages fresh.

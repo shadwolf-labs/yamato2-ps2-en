@@ -14,12 +14,13 @@
 | 10 | User reviews (two scenes per viewing), fixes | to do |
 | 11 | xdelta patch v1.0, GitHub release (ask first) | to do |
 
-## Decisions only the user can make
-1. **English title**: "Counterattack of the Dark Nebula Empire" (recommended: literal and matches
-   "Dark Nebula Empire"), or "Be Forever Yamato" after the film.
-2. **New names** in docs/GLOSSARY.md (Kazan, Alphon, Miyoz, Grotas, Gunon, Sasha, Mio, Todo, ...).
-3. **Repo name**: shadwolf-labs/yamato2-ps2-en (proposed).
-4. **Using KAME.INF's filler space** so the bigger English files fit on the full disc (recommended: it is
-   unused filler; the alternative is cutting text).
-5. **Which disc the patch is for**: the first-press (Shokai Genteiban) image, which is the user's copy
-   (recommended); the regular edition SLPS-25162 would need its own patch.
+## User decisions (2026-12-04)
+1. English title: **"Counterattack of the Dark Nebula Empire"**.
+2. New names in docs/GLOSSARY.md: **approved as they are**.
+3. KAME.INF filler space: **approved** ("do what you need to do to make it work").
+4. Patch: **support every edition**. Redump lists two, both 4,698,701,824 bytes:
+   - first-press (Shokai Genteiban) SLPS-25161: CRC 0B5E8719 (our copy)
+   - regular SLPS-25162: CRC AB5E708A, MD5 e73431f3b0ee95e63d6e666a5567fcc9
+   One xdelta per edition. The regular edition's patch needs that disc image to build and test: waiting on
+   the user (milestone 11).
+5. Repo: **shadwolf-labs/yamato2-ps2-en** (push only when the user says so).
