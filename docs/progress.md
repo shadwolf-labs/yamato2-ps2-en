@@ -46,12 +46,18 @@ staff readings new to game 2 (Cel Painting, Cel Special Effects, Backgrounds) ar
 - Story captions uen/trp_b* (7: Miyoz, Galiades, Kazan, midway base, Grotas, prison camp, Gorba) in
   English; Kazan's seen in PCSX2.
 - Ground-combat help pages (7 pages: controls and the mansion "Caution" page) in English; seen in PCSX2.
+- Ground-combat floor maps (mansion, sewer): "You are here" and the mansion's address; seen in PCSX2.
+- Carry-over screen (Carry Over on the title menu, game 1's clear data): heading, game 1's subtitle,
+  column words; three long game 1 chapter titles shortened to fit its list; seen in PCSX2.
+- Full build (no jump) passes the disc check and boots: title, carry-over question, chapter title seen;
+  memory heap ends at $1E21000 (limit $1F00000).
 
 **Didn't work / open**
 - Battle radio: not yet seen with a real voice in a real battle (jumps land in story scenes first; the
   training only uses its own voice file). Worth a look in the user's playthrough.
-- Ground-combat floor maps (hmm02_0, hmm03_0): labels 現在地 "You are here" and the mansion's address
-  still in Japanese; the map scene shows black when jumped to directly, so not done blind.
+- Jumping straight into some mid-chapter scenes (b07_01_h, b07_02_b, b10_05_b) stalls on a black or still
+  screen on the test disc (a jump-tool limit, not the translation: the same happens with the pages
+  untouched). Normal play is unaffected as far as tested.
 - Place cards uen/area_b* kept (they already have the game's English line), as in game 1.
 
 **Next**

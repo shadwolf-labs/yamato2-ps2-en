@@ -10,7 +10,10 @@ Each page is two packed 4-bit sheets 256 x 256 drawn side by side (texels 1-255 
     text only, 0 brightest ... 13 dimmest, 14 see-through.
 The Japanese is removed (grid pages: each text pixel gets its column's background for that grid row phase)
 and the English drawn in its place (DejaVu Sans Bold, headings Bold Oblique as the Japanese).
-The floor maps uen/hmm02_0 and hmm03_0 (labels 現在地, 2F/1F, the mansion's address) are not changed yet.
+Floor maps uen/hmm02_0 (Alphon's mansion, b07_02_b) and hmm03_0 (sewer, b10_05_b): same layout, own palette
+(in the .vrm: black background, green grid every 10 px, red 現在地 label on a red pointer line). The labels
+現在地 = "You are here" and the mansion's green address are redrawn in place (MAPS); 2F/1F/B1/Sewer/EXIT are
+already English. Test switch YM_HMMSWAP=hmm02_0 makes b01_30_b show that map (test discs only).
   python -X utf8 tools/hmmpages.py [--preview OUT.png]       (Pillow + numpy: no -I)
 """
 import os
@@ -23,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "ps2"))
 import picwords  # noqa: E402
+import vrm  # noqa: E402
 
 FONT = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-Bold.ttf")
 HFONT = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-BoldOblique.ttf")
@@ -79,6 +83,75 @@ PAGES = [
         "So there is no fighting here.", "",
         "If the enemy spots you, the game is over. Move carefully!"]),
 ]
+
+
+# vrm, [(area x0, y0, x1, y1 on the 512-wide sheet pair, Japanese text indices there, ink indices dark ->
+# bright, [(text, x0, y0, x1, y1, align)])]
+MAPS = [
+    ("uen/hmm02_0.vrm", [
+        ((160, 109, 206, 125), {12, 13, 14}, [12, 13, 14], [("You are here", 148, 110, 206, 125, "right")]),
+        ((214, 4, 488, 40), {0, 1, 2, 3, 4, 8, 9, 10, 11}, [11, 9, 10], [
+            ("Earth Federation Government, Far East District", 214, 6, 488, 17, "centre"),
+            ("Interior Minister's Residence", 214, 17, 488, 28, "centre"),
+            ("Metropolis Ward 42, B-13", 214, 28, 488, 39, "centre")])]),
+    ("uen/hmm03_0.vrm", [
+        ((190, 122, 250, 145), {1, 13, 14}, [1, 13, 14], [("You are here", 186, 125, 252, 140, "left")])]),
+]
+
+
+def clean_area(can, box, text):
+    """Japanese pixels in BOX -> the commonest other value of their column at the same grid phase nearby."""
+    x0, y0, x1, y1 = box
+    out = can.copy()
+    lo, hi = max(0, y0 - 30), min(can.shape[0], y1 + 30)
+    for x in range(x0, x1):
+        col = can[:, x]
+        for y in range(y0, y1):
+            if col[y] not in text:
+                continue
+            rows = np.arange(lo + (y - lo) % 10, hi, 10)
+            vals = [v for v in col[rows] if v not in text]
+            if vals:
+                out[y, x] = np.bincount(vals).argmax()
+    return out
+
+
+def draw_maps(a):
+    shots = []
+    for name, labels in MAPS:
+        d = bytearray(a.read(name))
+        tex, pals = vrm.parse(bytes(d))
+        lum = [0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] for c in vrm.colours(bytes(d), pals[0]["off"], 16)]
+        sh = picwords.sheets(bytes(d))
+        ks = sorted(sh)[:2]
+        L, R = sh[ks[0]][1], sh[ks[1]][1]
+        can = np.hstack([L, R])
+        for box, text, ink, lines in labels:
+            can = clean_area(can, box, text)
+            lv = np.array([lum[i] for i in ink], np.float32)
+            for t, x0, y0, x1, y1, align in lines:
+                cov = picwords.render(t, x1 - x0, y1 - y0, align=align)
+                on = cov > 0.22
+                want = cov[on] * lv.max()
+                area = can[y0:y1, x0:x1]
+                area[on] = np.array(ink, np.uint8)[np.abs(want[:, None] - lv[None, :]).argmin(axis=1)]
+        L[:, :], R[:, :] = can[:, :256], can[:, 256:]
+        L[:, 255], R[:, 0] = R[:, 1], L[:, 254]             # filtering reads one texel past each piece
+        for tbp, (t, img) in sh.items():
+            d[t["off"]:t["off"] + t["w"] * t["h"] * 4] = picwords.sheet_bytes(t, img)
+        a.replace(name, bytes(d))
+        pal = np.array([c[:3] for c in vrm.colours(bytes(d), pals[0]["off"], 16)], np.uint8)
+        shots.append(pal[can])
+    swap = os.environ.get("YM_HMMSWAP")
+    if swap:                    # test discs only: the references to hmm00_4 (b01_30_b) point at this map
+        import struct
+        arch, sec, cnt = a.locate("uen/%s.vrm" % swap)
+        for k, holders in a.refs.items():
+            if k[3] == "uen/hmm00_4.vrm":
+                for holder, off in holders:
+                    struct.pack_into("<II", a.blob(holder), off, (arch << 24) | cnt, sec)
+                    a.dirty.add(holder)
+    return shots
 
 
 def font(path, px):
@@ -176,9 +249,11 @@ def apply(a, preview=None):
         for tbp, (t, img) in sh.items():
             d[t["off"]:t["off"] + t["w"] * t["h"] * 4] = picwords.sheet_bytes(t, img)
         a.replace(name, bytes(d))
+    maps = draw_maps(a)
     if preview:
         Image.fromarray(np.vstack(shots) * 17).save(preview)
-    return len(PAGES)
+        Image.fromarray(np.vstack(maps)).resize((1024, 1024), Image.NEAREST).save(preview[:-4] + "_maps.png")
+    return len(PAGES) + len(MAPS)
 
 
 def main(argv):

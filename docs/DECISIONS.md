@@ -61,3 +61,10 @@ Three game 1 chapter titles shortened to fit this list (script/en/game1.json): "
 "Destroy Fifth Planet Astal", "Rainbow Cluster Air Battle". Help line セーブしたいデータを選択 (literally "the
 data you want to save") = "Select the save data to carry over." Seen in PCSX2 (captures/scr/carry2).
 Reverse: remove ("prevdata", ...) from STEPS in tools/build.py; restore the three titles / the help line.
+
+## 19. Ground-combat floor maps (2026-12-05, unattended)
+uen/hmm02_0 (mansion) and hmm03_0 (sewer), tools/hmmpages.py MAPS: 現在地 = "You are here" (red, on the
+pointer line); the mansion's address = "Earth Federation Government, Far East District / Interior
+Minister's Residence / Metropolis Ward 42, B-13" (glossary: 内務長官 = the Interior Minister). 2F/1F/B1/
+Sewer/EXIT were already English. Jumping to the map scenes stalls, so they were checked by making b01_30_b
+load each map (test switch YM_HMMSWAP): captures/m8/map7, map8. Reverse: empty MAPS.
