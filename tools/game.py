@@ -14,3 +14,8 @@ ARCH.update({88: "DATAD04", 89: "DATAD05", 90: "DATAR01", 91: "DATAA01"})
 # The disc is full (4.70 GB): KAME.INF (1.6 GB of random filler, never read by the program) gives up
 # sectors at its end for files that grow (tools/ps2/isopatch.py pad=).
 PAD = "KAME.INF"
+
+# References no running script uses that overlap real files (leftovers in unreferenced space): ignored when a
+# file must move. (archive, sector, count, name): DATA00 +0x5D8EC, just after vrm/rogo.vrm, names omake.dat at
+# 674 (the real one is at 1671), which would pin title2.dat (675-785).
+STALE = {(0, 674, 124, "dat/omake.dat")}

@@ -43,6 +43,7 @@ def info(tok):
     if tok in GAME:
         return GAME[tok], 18
     return FONT["?"]["glyph"], FONT["?"]["width"]
+M = 0xFFFFFFFF            # positions left of / above the screen edge are stored as negative words
 CONST = (0x21411A40, 0x20070806, 6, 0)
 UNIT = 16
 LINE_Y = 0x90
@@ -100,7 +101,7 @@ def records(text, first_x=FIRST_X, indent=INDENT, max_x=MAX_X, y0=0, squeeze=Non
             if glyph is not None:
                 flags = 0x10 if (first and n) else 0
                 out += struct.pack("<20I", flags, glyph * 180, 0, 0, min(tw, 0x120), 0x120, 0, 0, *CONST,
-                                   x, y, 0, 1, x + w, y + LINE_Y, 0, 1)
+                                   x & M, y & M, 0, 1, (x + w) & M, (y + LINE_Y) & M, 0, 1)
                 first = False
             x += w
     return bytes(out) + struct.pack("<I", 0xFFFFFFFF) + bytes(12)

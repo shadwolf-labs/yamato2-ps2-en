@@ -18,7 +18,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import datamap  # noqa: E402
+import datamap
+from game import STALE  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 SECTOR = 2048
@@ -78,7 +79,7 @@ class Archives:
             self.dirty.add(tag)
             return sec, cnt
         overlap = [k for k in self.refs if k[0] == arch and k[1] < sec + cnt and sec < k[1] + k[2]
-                   and k[1:3] != (sec, cnt)]
+                   and k[1:3] != (sec, cnt) and k[:4] not in STALE]
         if overlap:  # another name covers part of these sectors: moving would break it
             raise ValueError("%s overlaps %s" % (name, overlap[:5]))
         new_sec = len(buf) // SECTOR

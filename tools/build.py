@@ -164,7 +164,11 @@ def translate_file(data, msgs, en, report, logmap=None, scene=True):
                 if over:
                     report["menu text wider/longer than the Japanese"].append(m["key"])
             else:
-                rec = records(en[m["key"]], first, indent, max_x, y0, step, center=center)
+                try:
+                    rec = records(en[m["key"]], first, indent, max_x, y0, step, center=center)
+                except Exception:
+                    print("cannot lay out", m["key"], repr(en[m["key"]]), m["lines"])
+                    raise
                 wrapped = entext.wrap(en[m["key"]], first, indent, max_x)
                 nlines = len(wrapped)
                 if nlines > max(5, len(m["lines"])):   # the dialogue box holds 5 lines (checked)
