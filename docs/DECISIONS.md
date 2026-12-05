@@ -38,3 +38,11 @@ subtitled, radio reports are not (they open the Comm Report window with text). 8
 49 orders/item/mine lines got English (Whisper transcripts, work/audio/bvnew; to check by ear), E01's new
 report clips none, and 7 unclear clips none (E00_228, E00_253, E03_274/278/287/289/293).
 Reverse: delete rows from script/battlevoices.tsv, or build with YM_BATTLESUBS=0 (no battle subtitles).
+
+## 16. Story captions uen/trp_b*.vrm in English (2026-12-05, unattended)
+Unlike game 1's location captions, seven of game 2's (enemy commanders, ships, bases, "25 minutes later")
+have no English line, so they are redrawn in English (tools/trpcaps.py; game 1's crew-caption style).
+trp_b02a ("Asteroid Belt") and the place cards uen/area_b*.vrm already carry the game's own English line:
+kept, as in game 1. Wording: 第二特務艦隊司令 "Second Special Fleet Commander", ウラリア式制圧自動惑星
+"Uralia-type automated subjugation planet", 25分後―捕虜収容施設内部 "25 minutes later: inside the prison camp".
+Seen in PCSX2: Kazan's caption (b02_00_h). Reverse: remove ("trpcaps", ...) from STEPS in tools/build.py.
