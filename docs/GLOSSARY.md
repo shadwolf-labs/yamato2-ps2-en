@@ -161,3 +161,25 @@ the Comet Empire war: their names follow the PS1 *Saraba* project (Yamato PSX/Ga
 | 第一艦橋 / 第三艦橋 | First Bridge / Third Bridge |
 | 参謀長 | Chief of Staff |
 | 長官 | Commander (EDF) |
+
+## Terms chosen while translating game 2 (helpers' reports, 2026-12-04)
+| Japanese | English | Note |
+|---|---|---|
+| 藤堂長官 | Commander Todo | EDF Commander |
+| 斎藤 | Saito | late Space Cavalry leader |
+| ミヨーズ大佐 / ミヨーズ様 | Colonel Miyoz / Lord Miyoz | as "Lord Taran" in game 1 |
+| しゅんらん / ゆきかぜ(改) | the Shunran / the Yukikaze (Kai) | |
+| 第七艦隊 | the Seventh Fleet | |
+| 中間基地 / 中間補給基地 | midway base / intermediate supply base | |
+| 空間歪曲干渉装置 | space-distortion jammer | battle: "space jammer" |
+| ハイペロン爆弾 | hyperon bomb | |
+| 英雄の丘 / エイユウノオカ | Hill of Heroes / HILL OF HEROES (password) | |
+| 白い花 | the "White Flower" | Yuki's code name |
+| 第十パトロール艇 | Patrol Boat 10 | |
+| 第四有人基地 | Manned Base 4 | |
+| 内務長官 | the Interior Minister | |
+| 火炎直撃砲 / 空間磁力メッキ | Flame Strike Cannon / Space Magnetic Mirror | from the PS1 project |
+| カッシーニの間隙 | the Cassini Division | |
+| 航海長 | Navigator | |
+| おじさま (Sasha/Mio to Kodai) / 志朗おじさま | Uncle / Uncle Shiro | |
+| 土方 (memory missions) | Admiral Hijikata / Mr. Hijikata | his rank in the Comet Empire war |
