@@ -204,6 +204,8 @@ def layout(item, table, letterbox):
     opt = item[3] if len(item) > 3 else {}
     f0, f1 = int(round(seconds(start) * FPS)), int(round(seconds(end) * FPS))
     assert f1 > f0, item
+    if "parts" in opt:                      # ready-made parts (ending roll blocks)
+        return f0, f1, (opt.get("scroll", 0), opt.get("vscroll", 0)), [tuple(p) for p in opt["parts"]]
     parts = []
     if "box" in opt:
         parts.append(("box",) + tuple(opt["box"]))
@@ -351,7 +353,65 @@ def credit_items(table):
                     items.append([stop / FPS, end / FPS, t, {"x": x, "align": "left", "y": int(round(ystop(r))),
                                                              "lines": 1, "wrap": 4000}])
         out["SCEN_F"] = items
+    for name, fr in data.items():
+        if isinstance(fr, dict) and "jlines" in fr:
+            out[name] = roll_blocks(fr, table)
     return out
+
+
+def roll_blocks(fr, table):
+    """Ending roll hidden line by line (game 2's SCEN_K: pictures sit beside the cast list, so no big box).
+    jlines = the Japanese lines [row, height, x0, x1] in the stitched roll; lines close together (gap under
+    10 rows) form a block. Each block is ONE item: a black box over its Japanese and its English (so no
+    later box can cover earlier English), scrolling up with the roll; blocks still on screen when the roll
+    stops get a still copy until `end`. Measured in PCSX2: the picture runs 3 frames ahead of the frame
+    counter our code reads, so first_frame and stop are 3 frames earlier than in the decoded movie."""
+    v, m00, stop, end = fr["speed"], fr["first_frame"], fr["stop"], fr["end"]
+    blocks = []
+    for t, h, x0, x1 in sorted(fr["jlines"]):
+        if blocks and t - blocks[-1]["b"] < 10:
+            b = blocks[-1]
+            b["b"], b["x0"], b["x1"] = max(b["b"], t + h), min(b["x0"], x0), max(b["x1"], x1)
+        else:
+            blocks.append({"t": t, "b": t + h, "x0": x0, "x1": x1, "texts": []})
+    for r, kind, *texts in fr["lines"]:
+        if kind == "c":
+            parts = [(320 - width(texts[0], table) // 2, texts[0])]
+        elif kind == "pair":
+            parts = [(300 - width(texts[0], table), texts[0]), (340, texts[1])]
+        else:
+            parts = [(100, texts[0]), (552 - width(texts[1], table), texts[1])]
+            assert 100 + width(texts[0], table) + 16 < parts[1][0], "credits: cast line too long: %s" % texts
+        b = next(b for b in blocks if b["t"] - 2 <= r <= b["b"])
+        for x, t in parts:
+            if t:
+                assert 0 <= x and x + width(t, table) <= 640, "credits: line too wide: %s" % t
+                b["texts"].append((x, r - 4, t))
+    items = []
+    for b in blocks:
+        ys = sorted({y for _, y, _ in b["texts"]})
+        move = {ys[-1]: ys[-1]}                      # English lines at least 20 rows apart (the Japanese
+        for y in reversed(ys[:-1]):                  # role lines are small): spread them upwards
+            move[y] = min(y, min(move.values()) - 20)
+        b["texts"] = [(x, move[y], t) for x, y, t in b["texts"]]
+        x0 = min([b["x0"]] + [x for x, _, _ in b["texts"]]) - 6
+        x1 = max([b["x1"]] + [x + width(t, table) for x, _, t in b["texts"]]) + 6
+        top = min(b["t"] - 5, min(move.values()) + 2)
+        bot = max(b["b"] + 5, max(y for _, y, _ in b["texts"]) + 24)
+        m0 = int(math.floor(m00 + (top - 360) / v))
+        if m0 >= stop:
+            continue
+        dy = int(round(60 - v * (m0 - m00)))          # roll row -> buffer row at m0
+        m1 = min(stop, m0 + int(math.ceil((bot + dy - 60) / v)) + 1)
+        parts = [("box", max(0, x0), top + dy, min(640, x1), bot + dy)]
+        parts += [("text", x, y + dy, t) for x, y, t in b["texts"]]
+        items.append([m0 / FPS, m1 / FPS, "", {"parts": parts, "vscroll": v}])
+        sy = int(round(60 - v * (stop - m00)))
+        if m1 == stop and bot + sy > 60:
+            items.append([stop / FPS, end / FPS, "", {"parts": [
+                ("box", max(0, x0), max(60, top + sy), min(640, x1), bot + sy)] +
+                [("text", x, y + sy, t) for x, y, t in b["texts"]]}])
+    return items
 
 
 def simulate(rec, frame, table, tex, img):
@@ -941,6 +1001,12 @@ def apply(a, preview=None):
     blob, sym, pos, tex, table, lists = build_blob(subs)
     elf = a.blob("ELF")
     new = patch_elf(bytes(elf), blob, sym, pos["END"])
+    swap = os.environ.get("YM_MOVIESWAP")          # test discs only: the opening plays this movie instead
+    if swap:                                       # (use with YM_SUBTEST=SWAP=SCEN_OPB)
+        new = bytearray(new)
+        s = ("cdrom0:\\MOVIE\\%s.PSS;1" % swap).encode().ljust(0x40, b"\0")
+        new[0x63F520 - ELF_BASE:0x63F520 - ELF_BASE + 0x40] = s
+        print("  TEST: opening movie replaced by", swap)
     elf[:] = new
     a.dirty.add("ELF")
     if preview:

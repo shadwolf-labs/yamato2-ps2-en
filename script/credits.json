@@ -1,5 +1,5 @@
 {
- "_note": "English staff credits over the opening movie SCEN_OPB (tools/moviesubs.py credit_items): the Japanese crawl scrolls left at 3.814 px a frame; each block is [x of the Japanese block in the stitched crawl (work/frames/opb_strip.npy, x on screen at frame m = x - 3.814 (m + 1)), rows]. Staff readings from game 1's credits (same team); new: Remake Design roles, Come Come Cat, Vortex.",
+ "_note": "English staff credits over the opening movie SCEN_OPB (tools/moviesubs.py credit_items): the Japanese crawl scrolls left at 3.814 px a frame; each block is [x of the Japanese block in the stitched crawl (work/frames/opb_strip.npy, x on screen at frame m = x - 3.814 (m + 1)), rows]. Staff readings from game 1's credits (same team); new: Remake Design roles, Come Come Cat, Vortex. SCEN_K (game 2's ending): roll measured at 1.511 px a frame in work/frames/k_rollimg.npy; jlines = every Japanese line [row, height, x0, x1] (hidden by one black box per block of lines, so the pictures beside the cast stay visible); lines = [row, kind, text, text2] as for SCEN_F. first_frame/stop are 3 frames before the decoded movie's (PCSX2: the picture runs 3 frames ahead of our counter). Readings of the staff names new to game 2 (Cel Painting, Cel Special Effects, Backgrounds sections) are guesses from the kanji.",
  "SCEN_OPB": {
   "speed": 3.814,
   "rows": [
@@ -273,6 +273,2354 @@
       "Bandai Co., Ltd."
      ]
     ]
+   ]
+  ]
+ },
+ "SCEN_K": {
+  "speed": 1.511,
+  "first_frame": 4197,
+  "stop": 10638,
+  "end": 10712,
+  "jlines": [
+   [
+    766,
+    16,
+    221,
+    404
+   ],
+   [
+    824,
+    21,
+    106,
+    542
+   ],
+   [
+    860,
+    21,
+    104,
+    542
+   ],
+   [
+    895,
+    23,
+    106,
+    541
+   ],
+   [
+    931,
+    24,
+    105,
+    540
+   ],
+   [
+    968,
+    21,
+    104,
+    540
+   ],
+   [
+    1003,
+    23,
+    105,
+    541
+   ],
+   [
+    1040,
+    22,
+    106,
+    539
+   ],
+   [
+    1077,
+    21,
+    104,
+    541
+   ],
+   [
+    1112,
+    21,
+    108,
+    542
+   ],
+   [
+    1147,
+    23,
+    105,
+    541
+   ],
+   [
+    1184,
+    21,
+    105,
+    543
+   ],
+   [
+    1221,
+    19,
+    104,
+    541
+   ],
+   [
+    1255,
+    23,
+    104,
+    539
+   ],
+   [
+    1291,
+    22,
+    103,
+    539
+   ],
+   [
+    1327,
+    22,
+    105,
+    539
+   ],
+   [
+    1363,
+    23,
+    106,
+    541
+   ],
+   [
+    1400,
+    22,
+    106,
+    541
+   ],
+   [
+    1436,
+    22,
+    104,
+    542
+   ],
+   [
+    1507,
+    22,
+    107,
+    542
+   ],
+   [
+    1544,
+    22,
+    108,
+    541
+   ],
+   [
+    1580,
+    21,
+    105,
+    538
+   ],
+   [
+    1616,
+    21,
+    106,
+    541
+   ],
+   [
+    1652,
+    21,
+    106,
+    538
+   ],
+   [
+    1688,
+    22,
+    110,
+    541
+   ],
+   [
+    1759,
+    22,
+    104,
+    539
+   ],
+   [
+    1796,
+    21,
+    106,
+    539
+   ],
+   [
+    1833,
+    20,
+    111,
+    534
+   ],
+   [
+    1868,
+    20,
+    107,
+    543
+   ],
+   [
+    1940,
+    21,
+    107,
+    541
+   ],
+   [
+    1976,
+    21,
+    108,
+    540
+   ],
+   [
+    2012,
+    20,
+    104,
+    539
+   ],
+   [
+    2048,
+    21,
+    104,
+    539
+   ],
+   [
+    2120,
+    21,
+    105,
+    541
+   ],
+   [
+    2155,
+    23,
+    105,
+    542
+   ],
+   [
+    2191,
+    22,
+    107,
+    539
+   ],
+   [
+    2228,
+    22,
+    106,
+    541
+   ],
+   [
+    2265,
+    19,
+    106,
+    541
+   ],
+   [
+    2430,
+    13,
+    252,
+    368
+   ],
+   [
+    2448,
+    17,
+    159,
+    468
+   ],
+   [
+    2479,
+    14,
+    168,
+    453
+   ],
+   [
+    2557,
+    16,
+    197,
+    430
+   ],
+   [
+    2579,
+    24,
+    238,
+    388
+   ],
+   [
+    2663,
+    12,
+    227,
+    401
+   ],
+   [
+    2680,
+    23,
+    240,
+    389
+   ],
+   [
+    2764,
+    13,
+    262,
+    367
+   ],
+   [
+    2780,
+    23,
+    149,
+    477
+   ],
+   [
+    2864,
+    14,
+    204,
+    425
+   ],
+   [
+    2881,
+    24,
+    181,
+    446
+   ],
+   [
+    2965,
+    13,
+    147,
+    482
+   ],
+   [
+    2982,
+    24,
+    240,
+    388
+   ],
+   [
+    3067,
+    11,
+    239,
+    395
+   ],
+   [
+    3085,
+    24,
+    149,
+    481
+   ],
+   [
+    3114,
+    23,
+    149,
+    478
+   ],
+   [
+    3198,
+    12,
+    193,
+    436
+   ],
+   [
+    3213,
+    24,
+    221,
+    406
+   ],
+   [
+    3298,
+    15,
+    181,
+    449
+   ],
+   [
+    3315,
+    23,
+    181,
+    449
+   ],
+   [
+    3403,
+    15,
+    183,
+    453
+   ],
+   [
+    3423,
+    24,
+    243,
+    389
+   ],
+   [
+    3511,
+    15,
+    139,
+    487
+   ],
+   [
+    3529,
+    23,
+    229,
+    399
+   ],
+   [
+    3553,
+    12,
+    229,
+    399
+   ],
+   [
+    3606,
+    16,
+    159,
+    472
+   ],
+   [
+    3625,
+    22,
+    159,
+    472
+   ],
+   [
+    3650,
+    10,
+    159,
+    472
+   ],
+   [
+    3698,
+    15,
+    205,
+    422
+   ],
+   [
+    3717,
+    20,
+    257,
+    370
+   ],
+   [
+    3873,
+    15,
+    274,
+    358
+   ],
+   [
+    3894,
+    18,
+    177,
+    447
+   ],
+   [
+    3955,
+    16,
+    274,
+    356
+   ],
+   [
+    3976,
+    19,
+    166,
+    462
+   ],
+   [
+    4037,
+    14,
+    246,
+    379
+   ],
+   [
+    4058,
+    19,
+    193,
+    434
+   ],
+   [
+    4219,
+    16,
+    140,
+    489
+   ],
+   [
+    4269,
+    14,
+    216,
+    414
+   ],
+   [
+    4290,
+    19,
+    248,
+    379
+   ],
+   [
+    4344,
+    14,
+    173,
+    464
+   ],
+   [
+    4361,
+    16,
+    271,
+    359
+   ],
+   [
+    4382,
+    19,
+    248,
+    381
+   ],
+   [
+    4451,
+    14,
+    291,
+    335
+   ],
+   [
+    4472,
+    20,
+    169,
+    462
+   ],
+   [
+    4497,
+    20,
+    120,
+    494
+   ],
+   [
+    4522,
+    21,
+    165,
+    461
+   ],
+   [
+    4547,
+    20,
+    165,
+    461
+   ],
+   [
+    4572,
+    21,
+    169,
+    461
+   ],
+   [
+    4598,
+    21,
+    164,
+    463
+   ],
+   [
+    4623,
+    21,
+    166,
+    463
+   ],
+   [
+    4647,
+    22,
+    139,
+    491
+   ],
+   [
+    4710,
+    14,
+    291,
+    335
+   ],
+   [
+    4735,
+    13,
+    272,
+    356
+   ],
+   [
+    4755,
+    20,
+    165,
+    463
+   ],
+   [
+    4779,
+    21,
+    232,
+    394
+   ],
+   [
+    4842,
+    15,
+    241,
+    387
+   ],
+   [
+    4862,
+    21,
+    168,
+    461
+   ],
+   [
+    4926,
+    17,
+    249,
+    380
+   ],
+   [
+    4988,
+    20,
+    253,
+    375
+   ],
+   [
+    5051,
+    18,
+    272,
+    358
+   ],
+   [
+    5112,
+    16,
+    212,
+    415
+   ],
+   [
+    5133,
+    20,
+    167,
+    459
+   ],
+   [
+    5195,
+    13,
+    238,
+    390
+   ],
+   [
+    5215,
+    21,
+    207,
+    420
+   ],
+   [
+    5241,
+    19,
+    271,
+    360
+   ],
+   [
+    5306,
+    15,
+    232,
+    396
+   ],
+   [
+    5327,
+    22,
+    165,
+    461
+   ],
+   [
+    5354,
+    20,
+    197,
+    462
+   ],
+   [
+    5415,
+    14,
+    218,
+    409
+   ],
+   [
+    5435,
+    20,
+    166,
+    461
+   ],
+   [
+    5460,
+    22,
+    165,
+    463
+   ],
+   [
+    5486,
+    21,
+    168,
+    461
+   ],
+   [
+    5511,
+    20,
+    139,
+    494
+   ],
+   [
+    5536,
+    20,
+    263,
+    365
+   ],
+   [
+    5593,
+    15,
+    249,
+    381
+   ],
+   [
+    5622,
+    14,
+    214,
+    414
+   ],
+   [
+    5642,
+    22,
+    134,
+    495
+   ],
+   [
+    5668,
+    21,
+    164,
+    463
+   ],
+   [
+    5693,
+    19,
+    166,
+    461
+   ],
+   [
+    5717,
+    19,
+    165,
+    461
+   ],
+   [
+    5741,
+    23,
+    134,
+    494
+   ],
+   [
+    5768,
+    22,
+    139,
+    494
+   ],
+   [
+    5794,
+    21,
+    164,
+    462
+   ],
+   [
+    5819,
+    19,
+    248,
+    381
+   ],
+   [
+    5872,
+    17,
+    241,
+    387
+   ],
+   [
+    5895,
+    20,
+    167,
+    461
+   ],
+   [
+    5920,
+    21,
+    232,
+    392
+   ],
+   [
+    5975,
+    12,
+    262,
+    371
+   ],
+   [
+    5994,
+    19,
+    247,
+    379
+   ],
+   [
+    6056,
+    14,
+    271,
+    357
+   ],
+   [
+    6077,
+    20,
+    134,
+    462
+   ],
+   [
+    6101,
+    22,
+    167,
+    462
+   ],
+   [
+    6162,
+    15,
+    246,
+    379
+   ],
+   [
+    6183,
+    21,
+    251,
+    378
+   ],
+   [
+    6242,
+    15,
+    293,
+    334
+   ],
+   [
+    6269,
+    13,
+    228,
+    399
+   ],
+   [
+    6289,
+    21,
+    164,
+    462
+   ],
+   [
+    6316,
+    20,
+    261,
+    363
+   ],
+   [
+    6400,
+    14,
+    215,
+    414
+   ],
+   [
+    6420,
+    21,
+    248,
+    380
+   ],
+   [
+    6476,
+    14,
+    291,
+    334
+   ],
+   [
+    6496,
+    20,
+    248,
+    379
+   ],
+   [
+    6551,
+    16,
+    268,
+    358
+   ],
+   [
+    6572,
+    20,
+    248,
+    379
+   ],
+   [
+    6627,
+    15,
+    271,
+    358
+   ],
+   [
+    6647,
+    21,
+    165,
+    461
+   ],
+   [
+    6778,
+    14,
+    168,
+    459
+   ],
+   [
+    6828,
+    15,
+    226,
+    404
+   ],
+   [
+    6849,
+    21,
+    248,
+    381
+   ],
+   [
+    6905,
+    13,
+    180,
+    449
+   ],
+   [
+    6924,
+    20,
+    248,
+    380
+   ],
+   [
+    6980,
+    14,
+    238,
+    392
+   ],
+   [
+    7001,
+    20,
+    166,
+    460
+   ],
+   [
+    7025,
+    20,
+    172,
+    458
+   ],
+   [
+    7050,
+    21,
+    198,
+    463
+   ],
+   [
+    7075,
+    20,
+    246,
+    380
+   ],
+   [
+    7254,
+    15,
+    269,
+    357
+   ],
+   [
+    7276,
+    19,
+    208,
+    420
+   ],
+   [
+    7296,
+    12,
+    208,
+    420
+   ],
+   [
+    7344,
+    15,
+    235,
+    394
+   ],
+   [
+    7365,
+    17,
+    260,
+    369
+   ],
+   [
+    7420,
+    15,
+    213,
+    411
+   ],
+   [
+    7440,
+    21,
+    241,
+    389
+   ],
+   [
+    7503,
+    13,
+    245,
+    385
+   ],
+   [
+    7523,
+    23,
+    165,
+    467
+   ],
+   [
+    7550,
+    22,
+    171,
+    465
+   ],
+   [
+    7608,
+    16,
+    289,
+    334
+   ],
+   [
+    7631,
+    23,
+    162,
+    465
+   ],
+   [
+    7658,
+    23,
+    194,
+    431
+   ],
+   [
+    7685,
+    23,
+    159,
+    463
+   ],
+   [
+    7712,
+    23,
+    192,
+    433
+   ],
+   [
+    7739,
+    23,
+    153,
+    469
+   ],
+   [
+    7807,
+    13,
+    215,
+    413
+   ],
+   [
+    7825,
+    22,
+    185,
+    450
+   ],
+   [
+    7852,
+    20,
+    262,
+    364
+   ],
+   [
+    7877,
+    21,
+    169,
+    463
+   ],
+   [
+    7905,
+    21,
+    249,
+    380
+   ],
+   [
+    7929,
+    16,
+    248,
+    379
+   ],
+   [
+    7981,
+    15,
+    166,
+    465
+   ],
+   [
+    8006,
+    21,
+    167,
+    461
+   ],
+   [
+    8033,
+    22,
+    167,
+    460
+   ],
+   [
+    8060,
+    22,
+    171,
+    460
+   ],
+   [
+    8087,
+    22,
+    250,
+    380
+   ],
+   [
+    8259,
+    15,
+    275,
+    363
+   ],
+   [
+    8277,
+    23,
+    106,
+    532
+   ],
+   [
+    8302,
+    23,
+    106,
+    532
+   ],
+   [
+    8327,
+    23,
+    106,
+    532
+   ],
+   [
+    8351,
+    25,
+    106,
+    532
+   ],
+   [
+    8465,
+    15,
+    297,
+    340
+   ],
+   [
+    8484,
+    24,
+    126,
+    505
+   ],
+   [
+    8743,
+    14,
+    143,
+    486
+   ],
+   [
+    8758,
+    27,
+    143,
+    486
+   ],
+   [
+    8857,
+    13,
+    213,
+    417
+   ],
+   [
+    8874,
+    25,
+    239,
+    388
+   ],
+   [
+    8902,
+    14,
+    277,
+    350
+   ],
+   [
+    8976,
+    14,
+    224,
+    407
+   ],
+   [
+    8994,
+    23,
+    149,
+    467
+   ],
+   [
+    9018,
+    13,
+    149,
+    467
+   ],
+   [
+    9093,
+    14,
+    246,
+    388
+   ],
+   [
+    9113,
+    25,
+    147,
+    480
+   ],
+   [
+    9139,
+    13,
+    147,
+    480
+   ],
+   [
+    9156,
+    25,
+    147,
+    480
+   ],
+   [
+    9519,
+    13,
+    260,
+    370
+   ],
+   [
+    9535,
+    24,
+    256,
+    370
+   ],
+   [
+    9879,
+    22,
+    173,
+    458
+   ],
+   [
+    9929,
+    23,
+    155,
+    470
+   ]
+  ],
+  "lines": [
+   [
+    766,
+    "c",
+    "- Voice Cast -"
+   ],
+   [
+    824,
+    "cast",
+    "Kodai, Oyama, Mi-kun",
+    "Koichi Yamadera"
+   ],
+   [
+    860,
+    "cast",
+    "Yuki Mori",
+    "Yoko Asagami"
+   ],
+   [
+    895,
+    "cast",
+    "Daisuke Shima",
+    "Hideyuki Tanaka"
+   ],
+   [
+    931,
+    "cast",
+    "Shiro Sanada",
+    "Takeshi Aono"
+   ],
+   [
+    968,
+    "cast",
+    "Yoshikazu Aihara",
+    "Shinji Nomura"
+   ],
+   [
+    1003,
+    "cast",
+    "Kenjiro Ota",
+    "Yoshito Yasuhara"
+   ],
+   [
+    1040,
+    "cast",
+    "Yasuo Nambu",
+    "Kazuo Hayashi"
+   ],
+   [
+    1077,
+    "cast",
+    "Sado, Hikozaemon Tokugawa",
+    "Ichiro Nagai"
+   ],
+   [
+    1112,
+    "cast",
+    "Analyzer",
+    "Kenichi Ogata"
+   ],
+   [
+    1147,
+    "cast",
+    "Akira Yamamoto",
+    "Kentaro Ito"
+   ],
+   [
+    1184,
+    "cast",
+    "Susumu Yamazaki",
+    "Yosuke Akimoto"
+   ],
+   [
+    1221,
+    "cast",
+    "Tasuke Tokugawa",
+    "Toru Furuya"
+   ],
+   [
+    1255,
+    "cast",
+    "Tetsu Kitano",
+    "Makio Inoue"
+   ],
+   [
+    1291,
+    "cast",
+    "Shigeru Sakamoto",
+    "Toshio Furukawa"
+   ],
+   [
+    1327,
+    "cast",
+    "Heikuro Todo",
+    "Tamio Ohki"
+   ],
+   [
+    1363,
+    "cast",
+    "Chief of Staff",
+    "Mahito Tsujimura"
+   ],
+   [
+    1400,
+    "cast",
+    "Mamoru Kodai",
+    "Taichiro Hirokawa"
+   ],
+   [
+    1436,
+    "cast",
+    "Commander Yamanami",
+    "Osamu Kobayashi"
+   ],
+   [
+    1507,
+    "cast",
+    "Sasha / Mio Sanada",
+    "Keiko Han"
+   ],
+   [
+    1544,
+    "cast",
+    "Alphon",
+    "Nachi Nozawa"
+   ],
+   [
+    1580,
+    "cast",
+    "Holy Leader Scaldart",
+    "Banjo Ginga"
+   ],
+   [
+    1616,
+    "cast",
+    "Kazan",
+    "Mugihito"
+   ],
+   [
+    1652,
+    "cast",
+    "Grotas",
+    "Banjo Ginga"
+   ],
+   [
+    1688,
+    "cast",
+    "Narrator",
+    "Taichiro Hirokawa"
+   ],
+   [
+    1759,
+    "cast",
+    "Akira Shiina",
+    "Kotono Mitsuishi"
+   ],
+   [
+    1796,
+    "cast",
+    "Taku Konoma",
+    "Akio Otsuka"
+   ],
+   [
+    1833,
+    "cast",
+    "Miyoz",
+    "Ryo Horikawa"
+   ],
+   [
+    1868,
+    "cast",
+    "Gunon",
+    "Keisuke Yamashita"
+   ],
+   [
+    1940,
+    "cast",
+    "Dessler",
+    "Masato Ibu"
+   ],
+   [
+    1976,
+    "cast",
+    "Taran",
+    "Koji Yada"
+   ],
+   [
+    2012,
+    "cast",
+    "Ryu Hijikata",
+    "Akio Otsuka"
+   ],
+   [
+    2048,
+    "cast",
+    "Barzel",
+    "Chikao Otsuka"
+   ],
+   [
+    2120,
+    "cast",
+    "Soldiers, others",
+    "Toru Sakura"
+   ],
+   [
+    2155,
+    "cast",
+    "EDF Pilot, others",
+    "Kenichi Sasamoto"
+   ],
+   [
+    2191,
+    "cast",
+    "Yukikaze, others",
+    "Atsusuke Suenaga"
+   ],
+   [
+    2228,
+    "cast",
+    "Azuma, others",
+    "Toshiaki Doi"
+   ],
+   [
+    2265,
+    "cast",
+    "Munakata, others",
+    "Kazuyuki Ishikawa"
+   ],
+   [
+    2428,
+    "c",
+    "PlayStation 2 - Space Battleship Yamato"
+   ],
+   [
+    2448,
+    "c",
+    "Counterattack of the Dark Nebula Empire"
+   ],
+   [
+    2479,
+    "c",
+    "- Game Development Staff -"
+   ],
+   [
+    2557,
+    "c",
+    "General Design & Supervision"
+   ],
+   [
+    2579,
+    "c",
+    "Leiji Matsumoto"
+   ],
+   [
+    2663,
+    "c",
+    "Main Program"
+   ],
+   [
+    2680,
+    "c",
+    "Ikuya Mochida"
+   ],
+   [
+    2764,
+    "c",
+    "Program"
+   ],
+   [
+    2780,
+    "pair",
+    "Kenji Nishida",
+    "Takahiro Ichiba"
+   ],
+   [
+    2864,
+    "c",
+    "3D Modeling / Direction"
+   ],
+   [
+    2881,
+    "pair",
+    "Toru Mizomoto",
+    "Takehiko Kishi"
+   ],
+   [
+    2965,
+    "c",
+    "3D Modeling / Balancing"
+   ],
+   [
+    2982,
+    "c",
+    "Junji Kawamoto"
+   ],
+   [
+    3067,
+    "c",
+    "3D Modeling"
+   ],
+   [
+    3085,
+    "pair",
+    "Ryoko Inoue",
+    "Daisuke Yasumatsu"
+   ],
+   [
+    3114,
+    "pair",
+    "Masaya Nishimura",
+    "Genta Yasumatsu"
+   ],
+   [
+    3198,
+    "c",
+    "2D Graphics"
+   ],
+   [
+    3213,
+    "c",
+    "Rieko Doi"
+   ],
+   [
+    3298,
+    "c",
+    "Script"
+   ],
+   [
+    3315,
+    "pair",
+    "Takehiko Kishi",
+    "Satoshi Yamazaki"
+   ],
+   [
+    3403,
+    "c",
+    "Remake Design (Mecha)"
+   ],
+   [
+    3423,
+    "c",
+    "Kazutaka Miyatake"
+   ],
+   [
+    3511,
+    "c",
+    "Arrangement / Original BGM / Performance"
+   ],
+   [
+    3529,
+    "c",
+    "Atsushi Mitsugaki"
+   ],
+   [
+    3553,
+    "c",
+    "(Kamukamu Cat)"
+   ],
+   [
+    3606,
+    "c",
+    "Sound Effects / Voice Editing"
+   ],
+   [
+    3625,
+    "c",
+    "Ken Kojima"
+   ],
+   [
+    3650,
+    "c",
+    "(Vortex)"
+   ],
+   [
+    3698,
+    "c",
+    "Voice Editing Assistant"
+   ],
+   [
+    3717,
+    "c",
+    "Hiroaki Hori"
+   ],
+   [
+    3873,
+    "c",
+    "Sound Production"
+   ],
+   [
+    3894,
+    "c",
+    "Astrovision Inc."
+   ],
+   [
+    3955,
+    "c",
+    "Sound"
+   ],
+   [
+    3976,
+    "pair",
+    "Yasunori Honda",
+    "Hiroyuki Keishi"
+   ],
+   [
+    4037,
+    "c",
+    "Recording Studio"
+   ],
+   [
+    4058,
+    "c",
+    "Studio Echo Inc."
+   ],
+   [
+    4219,
+    "c",
+    "- Cel Animation Staff -"
+   ],
+   [
+    4269,
+    "c",
+    "Animation Direction"
+   ],
+   [
+    4290,
+    "c",
+    "Yuji Asada"
+   ],
+   [
+    4344,
+    "c",
+    "Remake Design (Characters)"
+   ],
+   [
+    4361,
+    "c",
+    "Animation Supervisor"
+   ],
+   [
+    4382,
+    "c",
+    "Keisuke Masunaga"
+   ],
+   [
+    4451,
+    "c",
+    "Key Animation"
+   ],
+   [
+    4472,
+    "pair",
+    "Seiichi Nakatani",
+    "Katsuyuki Tamura"
+   ],
+   [
+    4497,
+    "pair",
+    "Masahiro Yamane",
+    "Asako Nishida"
+   ],
+   [
+    4522,
+    "pair",
+    "Takao Abo",
+    "Nanae Morita"
+   ],
+   [
+    4547,
+    "pair",
+    "Masaaki Iwane",
+    "Hiromi Naganawa"
+   ],
+   [
+    4572,
+    "pair",
+    "Tatsuya Annoura",
+    "Kimitaka Nishio"
+   ],
+   [
+    4598,
+    "pair",
+    "Yuichi Akimoto",
+    "Keisuke Masunaga"
+   ],
+   [
+    4623,
+    "pair",
+    "Yoshihiko Umakoshi",
+    "Masayuki Sato"
+   ],
+   [
+    4647,
+    "pair",
+    "Chieko Miyakawa",
+    "Marie Tagashira"
+   ],
+   [
+    4710,
+    "c",
+    "In-Between Animation"
+   ],
+   [
+    4735,
+    "c",
+    "- Actas -"
+   ],
+   [
+    4755,
+    "pair",
+    "Etsuko Sumimoto",
+    "Fumiko Matsumoto"
+   ],
+   [
+    4779,
+    "c",
+    "Kiyomi Matsuda"
+   ],
+   [
+    4842,
+    "c",
+    "- Studio Kuma -"
+   ],
+   [
+    4862,
+    "pair",
+    "Kiyoaki Maeda",
+    "Hiromitsu Kawasaki"
+   ],
+   [
+    4926,
+    "c",
+    "C and S"
+   ],
+   [
+    4988,
+    "c",
+    "Hoshiyama Planning"
+   ],
+   [
+    5051,
+    "c",
+    "TASK"
+   ],
+   [
+    5112,
+    "c",
+    "- MSJ Musashino Works -"
+   ],
+   [
+    5133,
+    "pair",
+    "Katsunori Kaneko",
+    "Yoshitomo Miura"
+   ],
+   [
+    5195,
+    "c",
+    "- DR MOVIE -"
+   ],
+   [
+    5215,
+    "pair",
+    "Chen Yi",
+    "Xiao Ying"
+   ],
+   [
+    5241,
+    "c",
+    "Hu Yajun"
+   ],
+   [
+    5306,
+    "c",
+    "- Studio Live -"
+   ],
+   [
+    5327,
+    "pair",
+    "Yuichiro Hayashi",
+    "Kazuhiko Yano"
+   ],
+   [
+    5354,
+    "pair",
+    "Nishiki Itaoka",
+    "Hiroyuki Terao"
+   ],
+   [
+    5415,
+    "c",
+    "- Studio Cockpit -"
+   ],
+   [
+    5435,
+    "pair",
+    "Masahiro Yamanaka",
+    "Mitsuzumi Yoshino"
+   ],
+   [
+    5460,
+    "pair",
+    "Yumi Funamoto",
+    "Noriko Kai"
+   ],
+   [
+    5486,
+    "pair",
+    "Keiko Takahashi",
+    "Tatsuya Annoura"
+   ],
+   [
+    5511,
+    "pair",
+    "Chieko Miyakawa",
+    "Michiko Kagawa"
+   ],
+   [
+    5536,
+    "c",
+    "Tsuyoshi Moride"
+   ],
+   [
+    5593,
+    "c",
+    "Digital Ink & Paint"
+   ],
+   [
+    5622,
+    "c",
+    "- Studio Peacock -"
+   ],
+   [
+    5642,
+    "pair",
+    "Mayumi Oikawa",
+    "Maki Okubo"
+   ],
+   [
+    5668,
+    "pair",
+    "Yoko Suzuki",
+    "Noriko Omura"
+   ],
+   [
+    5693,
+    "pair",
+    "Hiroko Kimura",
+    "Nami Tsuyuki"
+   ],
+   [
+    5717,
+    "pair",
+    "Kazuya Adachi",
+    "Naoyuki Fukuda"
+   ],
+   [
+    5741,
+    "pair",
+    "Kiyomi Sakairi",
+    "Yoriko Matsumori"
+   ],
+   [
+    5768,
+    "pair",
+    "Iyoshiro Tanaka",
+    "Yukiko Kozai"
+   ],
+   [
+    5794,
+    "pair",
+    "Chiharu Hashimoto",
+    "Maki Kanamori"
+   ],
+   [
+    5819,
+    "c",
+    "Tomoko Oizumi"
+   ],
+   [
+    5872,
+    "c",
+    "- Studio Kuma -"
+   ],
+   [
+    5895,
+    "pair",
+    "Miho Kobayashi",
+    "Hiromi Miyawaki"
+   ],
+   [
+    5920,
+    "c",
+    "Chie Sasaki"
+   ],
+   [
+    5975,
+    "c",
+    "Brush Work"
+   ],
+   [
+    5994,
+    "c",
+    "Naoyuki Fukuda"
+   ],
+   [
+    6056,
+    "c",
+    "Cel Painting"
+   ],
+   [
+    6077,
+    "pair",
+    "Junko Igarashi",
+    "Ritsuko Kanazawa"
+   ],
+   [
+    6101,
+    "pair",
+    "Chiharu Yoshihara",
+    "Yasuko Suenaga"
+   ],
+   [
+    6162,
+    "c",
+    "Cel Special Effects"
+   ],
+   [
+    6183,
+    "c",
+    "Masayuki Nakajima"
+   ],
+   [
+    6242,
+    "c",
+    "Backgrounds"
+   ],
+   [
+    6269,
+    "c",
+    "- Cosmos Arts -"
+   ],
+   [
+    6289,
+    "pair",
+    "Hironori Ishikawa",
+    "Kamekichi Suehiro"
+   ],
+   [
+    6316,
+    "c",
+    "Geki Katsumata"
+   ],
+   [
+    6400,
+    "c",
+    "Color Design / Paint Check"
+   ],
+   [
+    6420,
+    "c",
+    "Takehiro Ishikawa"
+   ],
+   [
+    6476,
+    "c",
+    "Photography"
+   ],
+   [
+    6496,
+    "c",
+    "Kayo Oshima"
+   ],
+   [
+    6551,
+    "c",
+    "Director of Photography"
+   ],
+   [
+    6572,
+    "c",
+    "Yuji Asada"
+   ],
+   [
+    6627,
+    "c",
+    "Production Assistants"
+   ],
+   [
+    6647,
+    "pair",
+    "Takehiro Ishikawa",
+    "Masahiko Watanabe"
+   ],
+   [
+    6778,
+    "c",
+    "- CG Movie Staff -"
+   ],
+   [
+    6828,
+    "c",
+    "CG Movie Coordinator"
+   ],
+   [
+    6849,
+    "c",
+    "Junichi Doi"
+   ],
+   [
+    6905,
+    "c",
+    "CG Movie Director"
+   ],
+   [
+    6924,
+    "c",
+    "Kohei Muramatsu"
+   ],
+   [
+    6980,
+    "c",
+    "CG Designers"
+   ],
+   [
+    7001,
+    "pair",
+    "Masaki Iwahashi",
+    "Yuri Kawada"
+   ],
+   [
+    7025,
+    "pair",
+    "Miki Hinata",
+    "Sato Matsuya"
+   ],
+   [
+    7050,
+    "pair",
+    "Yusuke Azuma",
+    "Tomokazu Ishii"
+   ],
+   [
+    7075,
+    "c",
+    "Noriyasu Hatano"
+   ],
+   [
+    7254,
+    "c",
+    "Technical Assistance"
+   ],
+   [
+    7276,
+    "c",
+    "Chikara Kojima"
+   ],
+   [
+    7296,
+    "c",
+    "(CK Game Factory)"
+   ],
+   [
+    7344,
+    "c",
+    "Setting Assistance & Supervision"
+   ],
+   [
+    7365,
+    "c",
+    "Dozaaru"
+   ],
+   [
+    7420,
+    "c",
+    "Development Management"
+   ],
+   [
+    7440,
+    "c",
+    "Masaaki Kayumi"
+   ],
+   [
+    7503,
+    "c",
+    "Promotion"
+   ],
+   [
+    7523,
+    "pair",
+    "Mami Furuta",
+    "Yoko Yatsuka"
+   ],
+   [
+    7550,
+    "pair",
+    "Go Kurosawa",
+    "Naoya Bushimata"
+   ],
+   [
+    7608,
+    "c",
+    "Sales"
+   ],
+   [
+    7631,
+    "pair",
+    "Fuyuki Nishizawa",
+    "Masaki Hoshiai"
+   ],
+   [
+    7658,
+    "pair",
+    "Minoru Tanaka",
+    "Kaori Oka"
+   ],
+   [
+    7685,
+    "pair",
+    "Naoki Kumada",
+    "Hideyuki Yamazaki"
+   ],
+   [
+    7712,
+    "pair",
+    "Kim Ho-su",
+    "Satoshi Hirono"
+   ],
+   [
+    7739,
+    "pair",
+    "Asuka Shimizu",
+    "Yuka Takei"
+   ],
+   [
+    7807,
+    "c",
+    "Special Thanks"
+   ],
+   [
+    7825,
+    "pair",
+    "Michiaki Takahashi",
+    "Nozomi Takahashi"
+   ],
+   [
+    7852,
+    "c",
+    "Morimichi Tomo"
+   ],
+   [
+    7877,
+    "pair",
+    "Masaaki Kayumi",
+    "Shinsuke Kayumi"
+   ],
+   [
+    7905,
+    "c",
+    "Kenji Nishida"
+   ],
+   [
+    7929,
+    "c",
+    "(Kame Co., Ltd.)"
+   ],
+   [
+    7981,
+    "c",
+    "Special Thanks (Bandai)"
+   ],
+   [
+    8006,
+    "pair",
+    "Etsuki Sawada",
+    "Tomoaki Imanishi"
+   ],
+   [
+    8033,
+    "pair",
+    "Hirotaka Watanabe",
+    "Takahiko Ueda"
+   ],
+   [
+    8060,
+    "pair",
+    "Yosuke Tanaka",
+    "Kimihiko Inotani"
+   ],
+   [
+    8087,
+    "c",
+    "Yoshitaka Goto"
+   ],
+   [
+    8259,
+    "c",
+    "Production Cooperation"
+   ],
+   [
+    8277,
+    "c",
+    "Studio Cockpit Co., Ltd."
+   ],
+   [
+    8302,
+    "c",
+    "Studio Peacock Co., Ltd."
+   ],
+   [
+    8327,
+    "c",
+    "Studio Nue Co., Ltd."
+   ],
+   [
+    8351,
+    "c",
+    "Bandai Visual Co., Ltd."
+   ],
+   [
+    8465,
+    "c",
+    "Development"
+   ],
+   [
+    8484,
+    "c",
+    "NK System Co., Ltd."
+   ],
+   [
+    8743,
+    "c",
+    "Executive Producers"
+   ],
+   [
+    8758,
+    "pair",
+    "Shin Unozawa",
+    "Takashi Shoji"
+   ],
+   [
+    8857,
+    "c",
+    "Chief Producer"
+   ],
+   [
+    8874,
+    "c",
+    "Hisaya Yabusaki"
+   ],
+   [
+    8902,
+    "c",
+    "(BEC)"
+   ],
+   [
+    8976,
+    "c",
+    "Development Producers"
+   ],
+   [
+    8994,
+    "pair",
+    "Hisaya Yabusaki",
+    "Hiroaki Hori"
+   ],
+   [
+    9018,
+    "pair",
+    "(BEC)",
+    "(BEC)"
+   ],
+   [
+    9093,
+    "c",
+    "Producers"
+   ],
+   [
+    9113,
+    "pair",
+    "Takeo Isogai",
+    "Teruhiko Uemura"
+   ],
+   [
+    9139,
+    "pair",
+    "(BEC)",
+    ""
+   ],
+   [
+    9156,
+    "pair",
+    "Toshihiro Suzuki",
+    "Katsunori Kubo"
+   ],
+   [
+    9519,
+    "c",
+    "Director"
+   ],
+   [
+    9535,
+    "c",
+    "Takehiko Kishi"
+   ],
+   [
+    9879,
+    "c",
+    "Production   BEC Co., Ltd."
+   ],
+   [
+    9929,
+    "c",
+    "Produced by   Bandai Co., Ltd."
    ]
   ]
  }
