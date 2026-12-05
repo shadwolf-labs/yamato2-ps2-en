@@ -71,7 +71,8 @@ PAGES = [
         "Then a target cursor appears. Move it with left/right on the D-pad to concentrate "
         "your attack on the enemy you choose."]),
     ("uen/tuto08.vrm", ["a01_36_f"], 0, "Camera Controls (Switching Focus)", [
-        "Press R3 to show the unit tree at the top right of the screen.",
+        # game 2's page says 左上 (top left; game 1's: top right)
+        "Press R3 to show the unit tree at the top left of the screen.",
         "Tilt the right stick to move the cursor over the units in the tree. Choose a unit and "
         "press R3 again to focus the camera on it."]),
     ("uen/tuto09.vrm", ["a01_36_f"], 1, "Camera Controls (Switching Focus)", [

@@ -35,7 +35,8 @@
 1cc0	110,62,202,78	Options	italic left
 # game 2: ミ サ イ (GS 0x1CC0) + ル (0x1B40), single letters drawn side by side (x 9-67), used only here; no
 # free room on these sheets for a joined word, so "Missile" is spread over the four letter places
-1cc0	94,20,106,34	Mi	right px=11
-1cc0	94,36,108,50	ss	px=11
-1cc0	204,64,216,78	il	px=11
-1b40	146,60,160,72	e	left px=11
+# (cells 12/14/12/14 px wide, 2 px apart on screen: split by letter width and stretched to fill each cell)
+1cc0	94,20,106,34	M	px=11 fill
+1cc0	94,36,108,50	is	px=11 fill
+1cc0	204,64,216,78	si	px=11 fill
+1b40	146,60,160,72	le	px=11 fill

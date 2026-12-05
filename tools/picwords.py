@@ -18,6 +18,8 @@ screen moves; text too wide is narrowed (down to MIN_SQUEEZE, then made smaller)
   left / right    align in the rectangle (default: centre)
   px=N            letter size (default: from the rectangle height)
   italic          slanted letters (for the italic Japanese headings)
+  fill            stretch the word across the whole rectangle, no margin (letters split over side-by-side
+                  pieces, e.g. battle "MISSILE")
   blur=R          blurred copy (glow layers drawn behind the sharp word), R in pixels
 (Pillow + numpy: no -I)
 """
@@ -196,6 +198,12 @@ def draw(text, w, h, opts):
     for k, line in enumerate(lines):
         if line:
             area[k * lh:(k + 1) * lh] = render(line, w, lh, px, align, "italic" in opts)
+            if "fill" in opts:  # stretch the ink to the full width
+                from PIL import Image
+                row = area[k * lh:(k + 1) * lh]
+                ink = np.nonzero(row.max(axis=0) > 0.02)[0]
+                im = Image.fromarray((row[:, ink.min():ink.max() + 1] * 255).astype(np.uint8))
+                area[k * lh:(k + 1) * lh] = np.asarray(im.resize((w, lh), Image.LANCZOS), dtype=np.float32) / 255
     blur = next((float(o[5:]) for o in opts if o.startswith("blur=")), 0)
     if blur:                    # glow copies: grown, blurred, brightest point at full level
         from PIL import Image, ImageFilter
