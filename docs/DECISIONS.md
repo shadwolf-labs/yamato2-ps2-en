@@ -15,3 +15,15 @@ Game 1's decisions (../Game 1/docs/DECISIONS.md) carry over unless listed here. 
 6. **Memory-mission Hijikata is "Admiral Hijikata"** (his rank there), "Mr. Hijikata" for 土方さん.
 7. **Menu icons ▶, {L}{1} etc. left as the game's own glyphs** (not translated). Reverse: none needed.
 8. **Glyph-table fixes** (tools/glyph_fixes.tsv) from context; affect only our dumps, not the game.
+9. **Title-screen words** (title2.py): 前作データ = "Carry Over" (as game 1's carry-over messages), おまけ =
+   "Extras", 訓練 = "Training"; the after-clearing screen's subtitle (game 3's 二重銀河の崩壊) = "Collapse of the
+   Double Galaxy". Reverse: edit MENU / SCREENS in tools/title2.py.
+10. **Battle "Missile"** fills the four letter cells of ミサイル: "M|is|si|le", stretched to fill each cell
+   (picwords option `fill`); the sheets have no room for a whole word. Reverse: script/pictures/battle.tsv.
+11. **Name spellings chosen for pictures**: Sada (佐渡's cast entry), Holy Leader Scaldart, Commodore Sargrass
+   (サーグラス准将, recap page arasuc04; not in the dialogue), the Black Fleet (黒色艦隊), heavy nucleon bomb.
+   Reverse: edit script/pictures/*.tsv / *.json and GLOSSARY.md.
+12. **Mission banners** reworded to match the fleet screen's victory conditions; "space jammers" for
+   空間干渉装置 (as in battle). Reverse: TEXT in tools/banners2.py.
+13. **Picture text kept in script/pictures/** (story.json, recaps.json, engu.tsv) instead of inside the
+   tools as in game 1, so game 3 can reuse the tools. Reverse: none needed.

@@ -1,5 +1,28 @@
 # Progress (game 2)
 
+## 2026-12-05 (overnight, unattended)
+**Finished** (all on the test disc; "seen" = checked in PCSX2 screenshots)
+- Title screen: English subtitle, menu words, OPTIONS, "Translation by shadwolf-labs" (seen).
+- Picture words (227): fleet, results, factory, save/load/carry-over (seen), game over, battle HUD ("Missile",
+  seen), star maps, extras (scene titles and voice cast). Skip box "Go to Save Screen" no longer wraps (seen).
+- Training manual pages (10, seen), mission-order banners (18, seen in training), narration cards for the
+  memory missions (7, seen), reinforcement cards (99, seen r00_002), "story so far" recap pages (23, preview
+  only: they show on the load screen once a save exists).
+
+**Learned**
+- Game 2's banners are one line cut into three strips drawn side by side (tools/banners2.py notes).
+- 92 of the 99 reinforcement pages are byte-identical to game 1's: their English was reused.
+
+**Didn't work / open**
+- Reinforcement cards: where the card's two halves meet (middle of the body text), a letter can lose a few
+  pixels (e.g. "Yukikaze" in r00_002). Copying edge pixels did not help; game 1 uses the same code. Minor;
+  for the user's review.
+- Names to confirm (DECISIONS.md 11): Commodore Sargrass, Holy Leader Scaldart, Sada, the Black Fleet.
+
+**Next**
+- Movie subtitles and opening credits; battle radio subtitles; other small pictures (tuzuku, white, e_title,
+  doiefe, trp_b, area_b, hikitugi, ranku, kuria).
+
 ## 2026-12-04
 **Finished**
 - Project set up from game 1 (rules, tools, private PCSX2 copy on port 28126, hidden desktop).

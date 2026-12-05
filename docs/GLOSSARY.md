@@ -183,3 +183,6 @@ the Comet Empire war: their names follow the PS1 *Saraba* project (Yamato PSX/Ga
 | 航海長 | Navigator | |
 | おじさま (Sasha/Mio to Kodai) / 志朗おじさま | Uncle / Uncle Shiro | |
 | 土方 (memory missions) | Admiral Hijikata / Mr. Hijikata | his rank in the Comet Empire war |
+| サーグラス准将 | Commodore Sargrass | recap page only |
+| 黒色艦隊 | the Black Fleet | |
+| 聖総統スカルダート | Holy Leader Scaldart | |
