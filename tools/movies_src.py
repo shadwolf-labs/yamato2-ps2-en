@@ -69,7 +69,8 @@ M = {
             (104.0, 109.7, "I swear the Yamato will make it back to Earth."),
             (111.48, 115.4, "Kodai, you'll stay alive, won't you?"),
             (115.4, 119.52, "You'll come back to me, I know you will.")],
- "SCEN_Y02": [(17.08, 21.6, "Searching for the enemy's home planet, the Space Battleship Yamato wanders the White Galaxy."),
+ "SCEN_Y02": [(3.6, 14.0, "Space Battleship Yamato: Grand Preview", {"top": 1}),   # burned-in 宇宙戦艦ヤマト 大予告
+              (17.08, 21.6, "Searching for the enemy's home planet, the Space Battleship Yamato wanders the White Galaxy."),
               (21.6, 26.4, "And closing in on it, the fierce attacks of the Dark Nebula Empire."),
               (27.2, 34.58, "Meanwhile, on Earth, partisans gathered from all over were about to rise up to free mankind."),
               (38.62, 41.06, "What awaits them at the enemy's home planet?"),
@@ -83,11 +84,11 @@ out = {"_note": "Movie subtitles, game 2 (tools/moviesubs.py): [start s, end s, 
 for k, v in M.items():
     v = sorted(v)
     fixed = []
-    for i, (s, e, t) in enumerate(v):
+    for i, (s, e, t, *opt) in enumerate(v):
         e = max(e, s + 1.0)                                  # at least a second on screen
         if i + 1 < len(v):
             e = min(e, v[i + 1][0] - 0.05)                   # never overlapping the next
-        fixed.append([round(s, 2), round(e, 2), t])
+        fixed.append([round(s, 2), round(e, 2), t] + list(opt))
     out[k] = fixed
 json.dump(out, open("script/movies.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(sum(len(v) for k, v in out.items() if not k.startswith("_")), "subtitles")

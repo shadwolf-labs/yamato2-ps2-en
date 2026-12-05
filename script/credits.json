@@ -1,0 +1,279 @@
+{
+ "_note": "English staff credits over the opening movie SCEN_OPB (tools/moviesubs.py credit_items): the Japanese crawl scrolls left at 3.814 px a frame; each block is [x of the Japanese block in the stitched crawl (work/frames/opb_strip.npy, x on screen at frame m = x - 3.814 (m + 1)), rows]. Staff readings from game 1's credits (same team); new: Remake Design roles, Come Come Cat, Vortex.",
+ "SCEN_OPB": {
+  "speed": 3.814,
+  "rows": [
+   418,
+   441
+  ],
+  "blocks": [
+   [
+    758,
+    [
+     [
+      "",
+      "Counterattack of the Dark Nebula Empire"
+     ],
+     [
+      "",
+      "Game Development Staff"
+     ]
+    ]
+   ],
+   [
+    1138,
+    [
+     [
+      "General Design & Supervision",
+      "Leiji Matsumoto"
+     ]
+    ]
+   ],
+   [
+    1490,
+    [
+     [
+      "Main Program",
+      "Ikuya Mochida"
+     ]
+    ]
+   ],
+   [
+    1830,
+    [
+     [
+      "Program",
+      "Kenji Nishida (Kame Co.)"
+     ],
+     [
+      "",
+      "Takahiro Ichiba"
+     ]
+    ]
+   ],
+   [
+    2160,
+    [
+     [
+      "3D Modeling / Direction",
+      "Toru Mizomoto"
+     ],
+     [
+      "",
+      "Takehiko Kishi"
+     ]
+    ]
+   ],
+   [
+    2490,
+    [
+     [
+      "3D Modeling / Balancing",
+      "Junji Kawamoto"
+     ]
+    ]
+   ],
+   [
+    2940,
+    [
+     [
+      "3D Modeling",
+      "Ryoko Inoue, Daisuke Yasumatsu"
+     ],
+     [
+      "",
+      "Masaya Nishimura, Genta Yasumatsu"
+     ]
+    ]
+   ],
+   [
+    3400,
+    [
+     [
+      "2D Graphics",
+      "Rieko Doi"
+     ]
+    ]
+   ],
+   [
+    3810,
+    [
+     [
+      "Script",
+      "Takehiko Kishi"
+     ],
+     [
+      "",
+      "Satoshi Yamazaki"
+     ]
+    ]
+   ],
+   [
+    4010,
+    [
+     [
+      "Mecha Redesign",
+      "Kazutaka Miyatake"
+     ],
+     [
+      "Character Redesign",
+      "Keisuke Masunaga"
+     ]
+    ]
+   ],
+   [
+    4430,
+    [
+     [
+      "Music",
+      "Atsushi Mitsugaki"
+     ],
+     [
+      "SFX / Voice Editing",
+      "Ken Kojima"
+     ]
+    ]
+   ],
+   [
+    5065,
+    [
+     [
+      "Sound",
+      "Yasunori Honda"
+     ],
+     [
+      "",
+      "Hiroyuki Keishi"
+     ]
+    ]
+   ],
+   [
+    5320,
+    [
+     [
+      "Sound Production",
+      "Astrovision Inc."
+     ],
+     [
+      "Recording Studio",
+      "Studio Echo Inc."
+     ]
+    ]
+   ],
+   [
+    5690,
+    [
+     [
+      "Animation Director",
+      "Yuji Asada"
+     ],
+     [
+      "Animation Supervisor",
+      "Keisuke Masunaga"
+     ]
+    ]
+   ],
+   [
+    6045,
+    [
+     [
+      "CG Coordinator",
+      "Junichi Doi"
+     ],
+     [
+      "CG Director",
+      "Kohei Muramatsu"
+     ]
+    ]
+   ],
+   [
+    6340,
+    [
+     [
+      "Development Producers",
+      "Hisaya Yabusaki"
+     ],
+     [
+      "",
+      "Hiroaki Hori"
+     ]
+    ]
+   ],
+   [
+    6800,
+    [
+     [
+      "Producers",
+      "Toshihiro Suzuki, Takeo Isogai"
+     ],
+     [
+      "",
+      "Teruhiko Uemura, Katsunori Kubo"
+     ]
+    ]
+   ],
+   [
+    7280,
+    [
+     [
+      "Director",
+      "Takehiko Kishi"
+     ]
+    ]
+   ],
+   [
+    7560,
+    [
+     [
+      "Executive Producers",
+      "Shin Unozawa"
+     ],
+     [
+      "",
+      "Takashi Shoji"
+     ]
+    ]
+   ],
+   [
+    8005,
+    [
+     [
+      "Production Cooperation",
+      "Studio Cockpit, Studio Nue"
+     ],
+     [
+      "",
+      "Studio Peacock, Bandai Visual"
+     ]
+    ]
+   ],
+   [
+    8840,
+    [
+     [
+      "Development",
+      "NK System Inc."
+     ]
+    ]
+   ],
+   [
+    9180,
+    [
+     [
+      "Production",
+      "BEC Co., Ltd."
+     ]
+    ]
+   ],
+   [
+    9470,
+    [
+     [
+      "Produced by",
+      "Bandai Co., Ltd."
+     ]
+    ]
+   ]
+  ]
+ }
+}
