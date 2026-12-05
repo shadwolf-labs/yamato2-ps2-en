@@ -45,11 +45,13 @@ def apply(a, scene):
     that file and played."""
     if isinstance(scene, str) and scene.startswith("stage:"):
         # test discs: the battle flow (dat/sbattle.dat) starts straight away and its first stage uses stage N's
-        # mission script (sss_aNN, table +0x990) and map (spaNN, table +0xB88), both indexed by the stage
+        # mission script and map, both tables indexed by the stage. Game 2: scripts sss_bNN at +0xD1C, maps at
+        # +0x1028 (0 hm0start, 1 spb02, 2 hm1start, 3 spb04 ...; game 1: +0x990 / +0xB88); slots 0 and 1 get N's
         n = int(scene[6:])
         sb = bytearray(a.read("dat/sbattle.dat"))
-        for tab in (0x990, 0xB88):
-            struct.pack_into("<I", sb, tab + 4, struct.unpack_from("<I", sb, tab + 4 * n)[0])
+        for tab in (0xD1C, 0x1028):
+            for slot in (0, 1):
+                struct.pack_into("<I", sb, tab + 4 * slot, struct.unpack_from("<I", sb, tab + 4 * n)[0])
         a.replace("dat/sbattle.dat", bytes(sb))
         scene = "screen:sbattle"
     if isinstance(scene, str) and scene.startswith("screen:"):

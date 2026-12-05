@@ -10,9 +10,11 @@
 1ac0	192,70,254,88	Melee
 1ac0	2,94,102,128	LOAD	blur=2
 1ac0	104,96,214,128	SAVE	blur=2
-1d40	2,54,198,88	FORMAT
-1d40	2,90,192,118	FORMAT
+# the heading is three layers centred on one point (x 517, y 46): glow (2,2) + two sharp copies, same size
+1d40	2,2,212,52	FORMAT	px=22 blur=3
+1d40	2,54,198,88	FORMAT	px=22
+1d40	2,90,192,118	FORMAT	px=22
 # game 2: 引き継ぎ heading (carry-over screen), sharp + two glow layers
-1d40	2,120,144,150	CARRY OVER
-1d40	2,152,148,186	CARRY OVER	blur=2
-1dc0	98,152,254,200	CARRY OVER	blur=4
+1d40	2,120,144,150	CARRY OVER	px=20
+1d40	2,152,148,186	CARRY OVER	px=20 blur=2
+1dc0	98,152,254,200	CARRY OVER	px=20 blur=4
