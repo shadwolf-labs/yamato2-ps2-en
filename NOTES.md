@@ -76,3 +76,13 @@ Same BEC engine as game 1: read ../Game 1/NOTES.md for the formats. Only what di
   with one zero frame at the start of its sector. 2,172 clips are byte-identical to game 1's.
 - Checked in PCSX2 (training battle, test line poked at BSTATE+24): shown in the help line, the help text
   comes back. Not yet seen with a real voice clip (the training's first step locks the command menu).
+
+## Story captions and ground-combat pages (2026-12-05)
+- uen/trp_b*.vrm: plain 4-bit 256x128, palette 0 white .. 13 black, 14 background. Scenes draw one 506-px
+  caption at x 66-572, y 310-370 from texels (2,2)-(258,62) + (0,66)-(252,126), plus a shadow copy 2 px
+  up-left (tools/trpcaps.py). trp_b02a and uen/area_b*.vrm carry the game's own English line.
+- uen/hmm*.vrm (ground combat, game 2 only): packed 4-bit sheets 256x256 in pairs, drawn at x 62-316 and
+  316-570, y 95-349 (overlays at x 58-566). Grid pages: text 14 brightest .. 4, background 2, grid 3/6/12/13
+  every 10 px; overlays: 0 brightest .. 13, 14 see-through (tools/hmmpages.py). Scenes: b01_27-31_b
+  (controls), b07_62_b (Caution), maps hmm02_0 (b07_02_b, black when jumped to directly) and hmm03_0
+  (b10_05_b).

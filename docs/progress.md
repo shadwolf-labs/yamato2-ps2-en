@@ -39,9 +39,24 @@ SCEN_G "Chief of Staff!" and "Commander, never mind me... Yuki..."; SCEN_I repea
 line; SCEN_K first line. Two garbled lines (REM_12 at 35.8 s, part of SCEN_I) were left out. Ending-roll
 staff readings new to game 2 (Cel Painting, Cel Special Effects, Backgrounds) are guesses from the kanji.
 
+**Finished later (pictures, battle radio)**
+- Battle radio subtitles ported (925 clips: 876 from game 1 by identical audio, 49 new ones transcribed);
+  addresses found by matching game 1's code; the subtitle shows in the battle help line (test line seen in
+  PCSX2, help text comes back). Every key checked against game 2's battle voice tables.
+- Story captions uen/trp_b* (7: Miyoz, Galiades, Kazan, midway base, Grotas, prison camp, Gorba) in
+  English; Kazan's seen in PCSX2.
+- Ground-combat help pages (7 pages: controls and the mansion "Caution" page) in English; seen in PCSX2.
+
+**Didn't work / open**
+- Battle radio: not yet seen with a real voice in a real battle (jumps land in story scenes first; the
+  training only uses its own voice file). Worth a look in the user's playthrough.
+- Ground-combat floor maps (hmm02_0, hmm03_0): labels 現在地 "You are here" and the mansion's address
+  still in Japanese; the map scene shows black when jumped to directly, so not done blind.
+- Place cards uen/area_b* kept (they already have the game's English line), as in game 1.
+
 **Next**
-- Battle radio subtitles (battlesubs.py: game 1's addresses, to port) and voice clips; other small
-  pictures (trp_b, area_b, hikitugi, ranku, kuria, ground-combat screens).
+- Full build and a play-through check of a story chapter; the user's ear check of the uncertain lines;
+  the regular-edition patch (needs the SLPS-25162 image); release patch (ask first).
 
 ## 2026-12-04
 **Finished**
