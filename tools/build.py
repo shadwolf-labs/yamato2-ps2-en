@@ -245,7 +245,8 @@ def centred(lines):
 
 
 PACKED = {"dat/organize.dat"}      # files with menus that pack letters by width (entext.SPACES)
-STEPS = [("title2", "title packets changed")]      # picture/movie tools ported to game 2: (module, what it reports)
+STEPS = [("title2", "title packets changed"), ("picwords", "picture words drawn"),
+         ("picwords:apply_shared", "button-sheet copies changed")]      # picture/movie tools ported to game 2: (module, what it reports)
 
 
 def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0, center=None):
@@ -279,6 +280,9 @@ def expand_patterns(cat, en):
 
 def build(out, jump=None, files_only=False):
     cat = json.load(open(CAT, encoding="utf-8"))
+    for f in cat["files"].values():      # positions are signed words (a line can start left of its box)
+        for m in f["messages"]:
+            m["lines"] = [[l[0] - (1 << 32) if l[0] >= 1 << 31 else l[0]] + l[1:] for l in m["lines"]]
     en = load_en()
     print("%d messages filled from number patterns" % expand_patterns(cat, en))
     a = Archives()
@@ -289,7 +293,8 @@ def build(out, jump=None, files_only=False):
     # game 2 (their pictures and addresses differ): STEPS = [(module, label), ...]
     import importlib
     for mod, label in STEPS:
-        print(importlib.import_module(mod).apply(a), label)
+        mod, _, fn = mod.partition(":")
+        print(getattr(importlib.import_module(mod), fn or "apply")(a), label)
     report = {"no pointer": [], "too many lines": [], "log row narrowed a lot": [],
               "menu text wider/longer than the Japanese": []}
     logmap = json.load(open(os.path.join(ROOT, "work", "logmap.json"), encoding="utf-8"))

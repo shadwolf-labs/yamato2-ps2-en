@@ -38,30 +38,39 @@ TTF = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-Bold.ttf")
 BASE = 0x1AC0           # GS address of entry id 0
 MIN_SQUEEZE = 0.62
 # screen sub-file -> the .vrm it loads (word sheets are found in it)
-SCREENS = {
+SCREENS = {     # game 2 (the program's own stale table names other copies of mload/sceed/omake: unused)
     "organize": ("dat/organize.dat", "vrm/menyuu01.vrm"),
     "result": ("dat/result.dat", "vrm/menyuu02.vrm"),
     "factory": ("dat/factory.dat", "vrm/menyuu03.vrm"),
-    "mload": ("dat/mload.dat", "vrm/menyuu04.vrm"),
+    "mload": ("dat/mload.dat@3081", "vrm/menyuu04.vrm"),
     "msave": ("dat/msave.dat", "vrm/menyuu04.vrm"),
-    "omake": ("dat/omake.dat", "vrm/omake00.vrm"),
+    "mceed": ("dat/mceed.dat", "vrm/menyuu04.vrm"),
+    "omake": ("dat/omake.dat@1671", "vrm/omake200.vrm"),
+    "omake3": ("dat/omake.dat@1671", "vrm/omake300.vrm"),
     "gameover": ("dat/gameover.dat", "vrm/gameover.vrm"),
-    "smap": ("dat/smap_a.dat", "vrm/chizu00.vrm"),
-    "tuzuku": ("dat/a01_52_h.dat", "uen/tuzuku00.vrm"),
+    "smap_b": ("dat/smap_b.dat", "vrm/chizu02.vrm"),
+    "smap_c": ("dat/smap_c.dat", "vrm/chizu03.vrm"),
+    "mstart": ("dat/mstart.dat", "vrm/memori01.vrm"),
+    "hmenu_go": ("dat/hmenu_go.dat", "vrm/hmenyu00.vrm"),
     "eboxa": ("dat/spa01.dat", "vrm/eboxa.vrm"),
-    "doiefe": ("dat/a02_00_s.dat", "uen/doiefe.vrm"),
-    "raioh": ("dat/a00_05_h.dat", "uen/raioh01.vrm"),
 }
-# the battle screen word sheet: loaded by every battle file and dat/default.dat (all their packets are patched)
-for _n in (["dat/spa01.dat", "dat/default.dat"] + ["dat/spa%02d.dat" % i for i in range(2, 14)] +
-           ["dat/spd%02d.dat" % i for i in range(4)] + ["dat/spx00.dat", "dat/spx01.dat"]):
+# the battle screen word sheet: loaded by every battle file, dat/default.dat and dat/prevdata.dat (all their
+# packets are patched)
+for _n in (["dat/spa01.dat", "dat/default.dat", "dat/prevdata.dat"] +
+           ["dat/spb%02d.dat" % i for i in (2, 4, 5, 6, 8, 9, 11, 12)] +
+           ["dat/spc%02d.dat" % i for i in (1, 3, 5, 6, 8, 9, 11)] +
+           ["dat/spd04.dat", "dat/spd05.dat", "dat/spx00.dat", "dat/spx01.dat"]):
     SCREENS["battle" if _n.endswith("spa01.dat") else os.path.basename(_n)[:-4]] = (_n, "vrm/menyuu00.vrm")
 
 
 def copies(a, name):
     """All places of a sub-file name (menyuu00.vrm is on the disc twice): names for Archives.read."""
     spans = sorted(a.by_name[name])
-    return [name] if len(spans) == 1 else ["%s@%d" % (name, sp[1]) for sp in spans]
+    if len(spans) == 1:
+        return [name]
+    if len({sp[1] for sp in spans}) < len(spans):     # same sector in two archives
+        return ["%s@%d:%d" % (name, sp[0], sp[1]) for sp in spans]
+    return ["%s@%d" % (name, sp[1]) for sp in spans]
 
 
 def sheets(d):
@@ -114,7 +123,7 @@ def list_screen(a, screen):
             u0, v0, u1, v1 = uv
             x0, y0, x1, y1 = ss[0]["xy"]
             o.write("%d\t%x\t%d,%d,%d,%d\t%d\t%d,%d,%d,%d\n" % (i, tbp, u0, v0, u1, v1, len(ss), x0, y0, x1, y1))
-            if u1 > u0 and v1 > v0 and (keep is None or tbp in keep):
+            if u1 > u0 and v1 > v0 and (keep is None or tbp in keep) and sh[tbp][1][v0:v1, u0:u1].size:
                 crop = Image.fromarray(grey[sh[tbp][1][v0:v1, u0:u1]])
                 tiles.append((i, "%d %x %d,%d %dx%d" % (i, tbp, u0, v0, u1 - u0, v1 - v0),
                               crop.resize((crop.width * 2, crop.height * 2), Image.NEAREST)))
@@ -336,16 +345,23 @@ def apply(a, only=None):
                     if near:
                         used.update([f["off"]] + [h["off"] for h in hidden])
                     spans.append((sub, f, last, hidden))
-            if not spans:
+            if not spans and not any(o.startswith("at=") for o in opts):
                 raise SystemExit("picwords: no packets for %s" % text)
             return spans
         joins = [(tbp, rects, text, opts, top, span_of(tbp, rects, text, opts)) for tbp, rects, text, opts, top in joins]
-        joins.sort(key=lambda j: -max(l["xy"][2] - f["xy"][0] for _, f, l, _ in j[5]))
+        joins.sort(key=lambda j: -max([l["xy"][2] - f["xy"][0] for _, f, l, _ in j[5]] or [0]))
         for tbp, rects, text, opts, top, spans in joins:
             h = rects[0][3] - rects[0][1]
-            full = int(max(l["xy"][2] - f["xy"][0] for _, f, l, _ in spans))
+            full = int(max([l["xy"][2] - f["xy"][0] for _, f, l, _ in spans] or [0]))
             full = next((int(o[2:]) for o in opts if o.startswith("w=")), full)    # "w=N": N px wide on screen
-            t, u, v, w = place(full, h, tbp)
+            at = next((o[3:] for o in opts if o.startswith("at=")), None)
+            if at:      # "at=TBP:U,V": a fixed place (sheet sets sharing one screen file need the same place)
+                t, uv = at.split(":")
+                t, (u, v) = int(t, 16), (int(c) for c in uv.split(","))
+                w = full
+                busy[t][v:v + h, u:u + w] = True
+            else:
+                t, u, v, w = place(full, h, tbp)
             sh[t][1][v:v + h, u:u + w] = np.rint(draw(text, w, h, opts) * top).astype(np.uint8)
             shift = 0 if "left" in opts else (full - w) // 2
             for sub, f, l, hidden in spans:
@@ -412,7 +428,7 @@ def apply_shared(a):
     return changed
 
 
-REF_SHARED = "vrm/sukippu.vrm@713"
+REF_SHARED = "vrm/sukippu.vrm@934"
 
 
 def main(argv):

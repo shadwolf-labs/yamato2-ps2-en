@@ -48,10 +48,15 @@ class Archives:
         return self.data[tag]
 
     def locate(self, name):
-        """Name, or "name@sector" for names used by several sub-files (e.g. dat/dummy.dat)."""
+        """Name, or "name@sector" (or "name@archive:sector", game 2: the same sector in two archives) for names
+        used by several sub-files (e.g. dat/dummy.dat)."""
         if "@" in name:
             name, sec = name.split("@")
-            spans = {s for s in self.by_name.get(name, ()) if s[1] == int(sec)}
+            arch = None
+            if ":" in sec:
+                arch, sec = sec.split(":")
+                arch = int(arch)
+            spans = {s for s in self.by_name.get(name, ()) if s[1] == int(sec) and arch in (None, s[0])}
             if not spans:   # the sub-file moved in this build: follow it
                 spans = {s for s in self.by_name.get(name, ()) if self.moved.get((name, int(sec))) == s[1]}
         else:
