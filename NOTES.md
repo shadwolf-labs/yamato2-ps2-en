@@ -38,3 +38,17 @@ Same BEC engine as game 1: read ../Game 1/NOTES.md for the formats. Only what di
 ## Movies and voices
 - Movies: REM_08-12, REM_15, SCEN_G-K, SCEN_OPB (opening, burned-in staff credits), SCEN_Y02.
 - Voices: VOICE (A01, E00-E03, F00, R01), VOICE1 (B00-B13, D04, D05, N01).
+
+## Title screen (tools/title2.py; checked in PCSX2 2026-12-04, captures/title/run3)
+- dat/title2.dat + vrm/taitoru2.vrm (normal) and dat/title3.dat + vrm/taitoru3.vrm (after clearing; its
+  subtitle is game 3's 二重銀河の崩壊). Same packets in another order: edits match packets by (TBP, UV).
+- Atlases: vrm entries 0/1/2/4 = GS 0x1AC0/0x1B40/0x1BC0/0x1CC0 (packed 4-bit 256x256, as game 1); entry 3
+  = 0x1C40 (lightning); entry 15 = 0x2740, a true 4-bit 256x166 picture holding the subtitle as two halves:
+  uv (2,2)-(252,80) at screen x 70-320 and (4,86)-(254,164) at x 320-570, y 158-236, three layers.
+- Menu items (solid layer / glow layer, centred on 0): はじめから 1ac0 (2,142) / 1b40 (130,130); つづきから
+  1ac0 (2,166) / 1b40 (130,158); オプション 1ac0 (20,190) / 1b40 (130,188); 前作データ 1b40 (1,149) /
+  (1,175); おまけ 3 pieces 1ac0 (122,168),(238,2),(122,144) / 1b40 (2,86),(50,86),(28,86); 訓練 1b40
+  (112,84),(112,60) / 1ac0 (196,206),(226,206). Unused on screen: 総設定, 原作 (1b40), 松本零士 and
+  バンダイビジュアル (1bc0). Sampling reads one texel past a rect: keep new rects 2+ px from other pictures.
+- Copyright line y 395-413: (c) 1ac0 (192,236) at x 161 and 279, 東北新社 1bc0 (94,236), BANDAI 1bc0
+  (2,200), 2005 1bc0 (102,200). Options screen header オプション: 1cc0 (110,62)-(202,78).

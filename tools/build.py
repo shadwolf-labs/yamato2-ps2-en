@@ -245,7 +245,7 @@ def centred(lines):
 
 
 PACKED = {"dat/organize.dat"}      # files with menus that pack letters by width (entext.SPACES)
-STEPS = []      # picture/movie tools ported to game 2: (module, what it reports)
+STEPS = [("title2", "title packets changed")]      # picture/movie tools ported to game 2: (module, what it reports)
 
 
 def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0, center=None):
