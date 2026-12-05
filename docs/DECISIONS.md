@@ -46,3 +46,9 @@ trp_b02a ("Asteroid Belt") and the place cards uen/area_b*.vrm already carry the
 kept, as in game 1. Wording: 第二特務艦隊司令 "Second Special Fleet Commander", ウラリア式制圧自動惑星
 "Uralia-type automated subjugation planet", 25分後―捕虜収容施設内部 "25 minutes later: inside the prison camp".
 Seen in PCSX2: Kazan's caption (b02_00_h). Reverse: remove ("trpcaps", ...) from STEPS in tools/build.py.
+
+## 17. Ground-combat help pages in English (2026-12-05, unattended)
+uen/hmm00_0-5 (controls) and hmm02_1 (Caution, Alphon's mansion) redrawn by tools/hmmpages.py: the Japanese
+is removed and the grid rebuilt under it; English in DejaVu Sans Bold, headings Bold Oblique. Button marks
+kept as symbols (L2, R1, △, □) like the Japanese. Seen in PCSX2 (b01_28_b, b01_30_b).
+Reverse: remove ("hmmpages", ...) from STEPS in tools/build.py.
