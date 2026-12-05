@@ -52,3 +52,12 @@ uen/hmm00_0-5 (controls) and hmm02_1 (Caution, Alphon's mansion) redrawn by tool
 is removed and the grid rebuilt under it; English in DejaVu Sans Bold, headings Bold Oblique. Button marks
 kept as symbols (L2, R1, △, □) like the Japanese. Seen in PCSX2 (b01_28_b, b01_30_b).
 Reverse: remove ("hmmpages", ...) from STEPS in tools/build.py.
+
+## 18. Carry-over screen (2026-12-05, unattended)
+dat/prevdata.dat's pictures (vrm/kuriab00, kuriac00; loaded at GS 0x21C0 so picwords missed them) by
+tools/prevdata.py: heading 前作データ = "CARRY OVER" (decision 9), game 1's subtitle = "Reminiscences of
+Iscandar" under the kept 宇宙戦艦ヤマト logo, column words and Start/End tags as on the load screen.
+Three game 1 chapter titles shortened to fit this list (script/en/game1.json): "Ruins of the Mother Planet",
+"Destroy Fifth Planet Astal", "Rainbow Cluster Air Battle". Help line セーブしたいデータを選択 (literally "the
+data you want to save") = "Select the save data to carry over." Seen in PCSX2 (captures/scr/carry2).
+Reverse: remove ("prevdata", ...) from STEPS in tools/build.py; restore the three titles / the help line.

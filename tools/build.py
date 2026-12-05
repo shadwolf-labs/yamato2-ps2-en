@@ -251,7 +251,7 @@ STEPS = [("title2", "title packets changed"), ("picwords", "picture words drawn"
          ("banners2", "mission banners drawn"),
          ("cards", "story cards drawn"),
          ("engu", "reinforcement cards drawn"),
-         ("recaps", "recap pages drawn"), ("trpcaps", "story captions drawn"), ("hmmpages", "ground-combat pages drawn"),
+         ("recaps", "recap pages drawn"), ("trpcaps", "story captions drawn"), ("hmmpages", "ground-combat pages drawn"), ("prevdata", "carry-over screen drawn"),
          ("moviesubs", "movie subtitles")]      # picture/movie tools ported to game 2: (module, what it reports)
 
 
