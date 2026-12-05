@@ -28,6 +28,8 @@ FROM = {
     "eboxa": ("vrm/eboxa.vrm", ["eboxa"]),
     "battle": ("vrm/menyuu00.vrm", ["battle"]),
     "shared": ("vrm/sukippu.vrm@713", ["shared"]),
+    "tuzuku": ("uen/tuzuku00.vrm", ["tuzuku"]),
+    "doiefe": ("uen/doiefe.vrm", ["doiefe"]),
 }
 
 

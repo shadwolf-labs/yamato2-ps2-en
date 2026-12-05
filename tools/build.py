@@ -251,7 +251,8 @@ STEPS = [("title2", "title packets changed"), ("picwords", "picture words drawn"
          ("banners2", "mission banners drawn"),
          ("cards", "story cards drawn"),
          ("engu", "reinforcement cards drawn"),
-         ("recaps", "recap pages drawn")]      # picture/movie tools ported to game 2: (module, what it reports)
+         ("recaps", "recap pages drawn"),
+         ("moviesubs", "movie subtitles")]      # picture/movie tools ported to game 2: (module, what it reports)
 
 
 def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0, center=None):

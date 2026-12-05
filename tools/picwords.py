@@ -55,6 +55,8 @@ SCREENS = {     # game 2 (the program's own stale table names other copies of ml
     "mstart": ("dat/mstart.dat", "vrm/memori01.vrm"),
     "hmenu_go": ("dat/hmenu_go.dat", "vrm/hmenyu00.vrm"),
     "eboxa": ("dat/spa01.dat", "vrm/eboxa.vrm"),
+    "tuzuku": ("dat/b06_19_s.dat", "uen/tuzuku00.vrm"),       # also b09_18_s, b11_25_s (same packets)
+    "doiefe": ("dat/b00_01_s.dat", "uen/doiefe.vrm"),
 }
 # the battle screen word sheet: loaded by every battle file, dat/default.dat and dat/prevdata.dat (all their
 # packets are patched)

@@ -27,3 +27,5 @@ Game 1's decisions (../Game 1/docs/DECISIONS.md) carry over unless listed here. 
    空間干渉装置 (as in battle). Reverse: TEXT in tools/banners2.py.
 13. **Picture text kept in script/pictures/** (story.json, recaps.json, engu.tsv) instead of inside the
    tools as in game 1, so game 3 can reuse the tools. Reverse: none needed.
+14. **Drawn sound effects left in Japanese** (katakana effect lettering in scene pictures, e.g. uen/doiefe0h.vrm
+   エッ, ポ, クイン): as in game 1, they are part of the artwork. Reverse: add entries to a picture table.

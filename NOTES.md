@@ -52,3 +52,14 @@ Same BEC engine as game 1: read ../Game 1/NOTES.md for the formats. Only what di
   バンダイビジュアル (1bc0). Sampling reads one texel past a rect: keep new rects 2+ px from other pictures.
 - Copyright line y 395-413: (c) 1ac0 (192,236) at x 161 and 279, 東北新社 1bc0 (94,236), BANDAI 1bc0
   (2,200), 2005 1bc0 (102,200). Options screen header オプション: 1cc0 (110,62)-(202,78).
+
+## Movie player and subtitles (tools/moviesubs.py, ported 2026-12-05)
+- Path table at $63F520 (0x40 per entry): 0 SCEN_OPB, 1-5 SCEN_G-K, 6-10 REM_08-12, 11 REM_15, 12 SCEN_Y02,
+  13-20 game 3's movies (SCEN_OPC, SCEN_L-R: not on this disc). Movie number DAT_0064fb4c, frame packet A
+  DAT_0064fb60 (+0x1C300 = B).
+- FUN_0017b280 plays a movie (game 1 FUN_001618d0), FUN_0017b8e0 the player (game 1 FUN_00161f30). Hooks:
+  `jal 0x17c720` at $17B92C (start), `jal 0x17b8a8` at $17BBFC (frame DMA kick).
+- Game data ends at $65B700 (heap start in the start-up code $10006C/$100074, newlib sbrk pointer $64418C);
+  our block goes at $65B740. Heap end in dumps during the opening movie and a scene: $1E00000 (limit
+  $1F00000): ~1 MB margin, as in game 1 (captures/mem1).
+- Movie sound: 48 kHz stereo PCM (as game 1); 13 movies, 16 minutes (work/audio/movies).
