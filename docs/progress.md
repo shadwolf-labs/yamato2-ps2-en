@@ -60,6 +60,16 @@ staff readings new to game 2 (Cel Painting, Cel Special Effects, Backgrounds) ar
   (captures/m8/jaj): a limit of the jump tool, not the translation.
 - Place cards uen/area_b* kept (they already have the game's English line), as in game 1.
 
+- Fixed: the FORMAT heading (memory card screens) looked doubled ("FFORMATT"): its three layers were drawn
+  at different letter sizes and the glow layer was still Japanese. Now one size, glow in English; same fix
+  for the CARRY OVER heading (seen in PCSX2, captures/scr/fmt).
+- Battle jumps (jump.py stage:N) ported to game 2's tables (+0xD1C scripts, +0x1028 maps). They start the
+  chapter (story in English, seen for chapters 1 and 3), but after the save screen the chapter starts
+  again: no battle reached this way yet.
+- Still Japanese, as in game 1: 4 battle-file lines with no pointer found (formation names ウィング隊形...,
+  補給 / 撤退と回収, "can't use the Wave-Motion Gun in this formation"). Possibly never shown; worth
+  noting if they appear in the playthrough.
+
 **Next**
 - Full build and a play-through check of a story chapter; the user's ear check of the uncertain lines;
   the regular-edition patch (needs the SLPS-25162 image); release patch (ask first).
