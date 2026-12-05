@@ -16,6 +16,9 @@ sys.path.insert(0, HERE)
 from build import CAT, load_en, expand_patterns  # noqa: E402
 
 
+ICONS = {"{L}{1}", "{R}{1}", "{1}", "▶", "－－", "－－－－－", "Ａ"}
+
+
 def group(name):
     m = re.match(r"dat/([abdr]\d\d)_", name)
     if m:
@@ -27,7 +30,7 @@ def group(name):
 
 def main(argv):
     cat = json.load(open(CAT, encoding="utf-8"))
-    en = load_en()
+    en = load_en(tolerant=True)
     expand_patterns(cat, en)
     logrows = set()
     lm = os.path.join(os.path.dirname(HERE), "work", "logmap.json")
@@ -46,6 +49,8 @@ def main(argv):
             total[m["key"]] = 1
             if "%s:%s" % (name, m["off"]) in logrows or re.match(r"dat/[bd]\d\d_m", name) and m["key"].startswith(name[4:9] + "_m"):
                 continue
+            if m["ja"] in ICONS or re.fullmatch(r"([０-９]+( / )?)+|.", m["ja"]) or m["ja"].startswith("{i258}") or m["ja"].startswith("{i266}"):
+                continue        # the game's own icons, digit strings and lone glyphs: nothing to translate
             if m["key"] not in en and m["key"] not in todo[g]:
                 todo[g][m["key"]] = m["ja"]
     if argv:

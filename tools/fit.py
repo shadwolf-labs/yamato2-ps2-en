@@ -21,7 +21,12 @@ import entext  # noqa: E402
 
 def main(argv):
     cat = json.load(open(build.CAT, encoding="utf-8"))
-    en = build.load_en()
+    en = {}
+    for p in sorted(build.glob.glob(os.path.join(build.EN, "*.json"))):
+        try:        # another translator may be writing a file right now: skip it rather than fail
+            en.update({k: v for k, v in json.load(open(p, encoding="utf-8")).items() if not k.startswith("_") and v})
+        except ValueError:
+            pass
     build.expand_patterns(cat, en)
     where = {}
     for name, f in cat["files"].items():
@@ -35,7 +40,7 @@ def main(argv):
                 print("%s: not a message key" % k)
                 problems += 1
                 continue
-            bad = sorted({c for c in re.sub(r"\{[A-Za-z0-9]+\}", "", text) if c != "\n" and c not in entext.FONT})
+            bad = sorted({c for c in re.sub(r"\{[A-Za-z0-9]+\}", "", text) if c not in "\n\t" and c not in entext.FONT and c not in entext.GAME})
             if bad:
                 print("%s: letters the font lacks: %s" % (k, " ".join(bad)))
                 problems += 1

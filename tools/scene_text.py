@@ -5,7 +5,8 @@ Japanese, English (if any), in file order.
 Messages whose text first appears elsewhere are marked "= key" (translate them there once).
 With --json FILE, writes a skeleton script/en/FILE.json with the new keys (existing English kept).
 
-  python -X utf8 -I tools/scene_text.py a00_02_h [a00_03_h ...] [--json NAME]
+  python -X utf8 -I tools/scene_text.py b00_02_h [b00_03_h ...] [--json NAME]
+  python -X utf8 -I tools/scene_text.py b02          (a whole chapter: every b02_* file in name order)
 """
 import json
 import os
@@ -25,10 +26,13 @@ def main(argv):
         out = argv[i + 1]
         del argv[i:i + 2]
     cat = json.load(open(CAT, encoding="utf-8"))["files"]
-    en = load_en()
+    en = load_en(tolerant=True)
     skel = {}
     names = {m["key"]: m["ja"].rstrip("：") for f in cat.values() for m in f["messages"] if m["ja"].endswith("：")}
-    for f in argv:
+    files = []
+    for f in argv:      # a chapter ("b02") = all its sub-files in name order (scenes, then the chapter file)
+        files += sorted(n[4:-4] for n in cat if n.startswith("dat/%s_" % f)) if len(f) == 3 else [f]
+    for f in files:
         name = "dat/%s.dat" % f
         print("##", f)
         for m in cat[name]["messages"]:

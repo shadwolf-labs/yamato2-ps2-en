@@ -328,7 +328,7 @@ glyph	char	source
 326	右	game1:588:1.000
 327	宇	auto:best:0.576
 328	映	game1:1145:0.998
-329	閲	game1:1084:0.998
+329	羽	fixed
 330	衛	game1:302:0.998
 331	円	game1:303:1.000
 332	援	game1:593:0.998
@@ -364,7 +364,7 @@ glyph	char	source
 362	核	game1:615:0.996
 363	殻	game1:616:0.997
 364	階	auto:best:0.612
-365	穫	game1:1088:0.982
+365	獲	fixed
 366	確	game1:312:0.999
 367	外	game1:313:0.997
 368	角	game1:1089:0.998
@@ -453,7 +453,7 @@ glyph	char	source
 451	口	auto:order:0.472
 452	向	game1:710:1.000
 453	甲	auto:best:0.727
-454	正	auto:best:0.673
+454	工	fixed
 455	広	game1:499:0.998
 456	航	game1:342:0.997
 457	行	game1:343:0.997
@@ -491,7 +491,7 @@ glyph	char	source
 489	薩	game1:1100:0.999
 490	使	fixed
 491	司	game1:736:0.999
-492	圏	game1:1548:1.000
+492	四	fixed
 493	始	game1:738:0.997
 494	三	auto:best:0.772
 495	参	game1:358:0.998
@@ -657,7 +657,7 @@ glyph	char	source
 655	脱	game1:861:0.998
 656	弾	game1:413:0.999
 657	段	game1:414:0.998
-658	髄	game1:1375:0.999
+658	値	fixed
 659	誰	game1:866:0.998
 660	地	game1:415:1.000
 661	智	game1:1105:0.999
@@ -694,7 +694,7 @@ glyph	char	source
 692	敵	game1:427:0.998
 693	的	game1:889:1.000
 694	適	game1:1404:0.998
-695	徹	game1:428:0.997
+695	撤	fixed
 696	都	game1:894:1.000
 697	填	fixed
 698	天	game1:896:1.000
@@ -905,13 +905,13 @@ glyph	char	source
 903	因	auto:best:0.729
 904	飲	auto:order:0.475
 905	院	auto:best:0.460
-906	遭	auto:best:0.422
+906	運	fixed
 907	陰	auto:best:0.561
 908	餌	auto:best:0.498
 909	営	auto:best:0.707
 910	栄	auto:best:0.562
 911	迂	fixed
-912	氷	auto:order:0.578
+912	永	fixed
 913	両	auto:order:0.552
 914	英	fixed
 915	渦	auto:order:0.407
@@ -1010,13 +1010,13 @@ glyph	char	source
 1008	忌	auto:best:0.621
 1009	犠	auto:best:0.560
 1010	疑	auto:best:0.466
-1011	滞	auto:order:0.432
+1011	帰	fixed
 1012	議	fixed
 1013	祈	fixed
 1014	笆	auto:order:0.496
 1015	紀	fixed
 1016	規	fixed
-1017	誥	auto:order:0.526
+1017	詰	fixed
 1018	記	auto:best:0.488
 1019	貴	auto:best:0.666
 1020	起	auto:best:0.359
@@ -1028,7 +1028,7 @@ glyph	char	source
 1026	虐	auto:order:0.290
 1027	逆	auto:best:0.628
 1028	丘	fixed
-1029	偶	auto:order:0.422
+1029	偽	fixed
 1030	久	fixed
 1031	儀	auto:best:0.597
 1032	仇	auto:best:0.723
@@ -1083,7 +1083,7 @@ glyph	char	source
 1081	君	auto:best:0.610
 1082	経	auto:best:0.447
 1083	繋	auto:best:0.477
-1084	觧	auto:order:0.438
+1084	群	fixed
 1085	計	fixed
 1086	係	auto:best:0.612
 1087	警	auto:best:0.537
@@ -1166,9 +1166,9 @@ glyph	char	source
 1164	錯	auto:order:0.292
 1165	賛	auto:order:0.472
 1166	酸	auto:best:0.488
-1167	療	auto:order:0.366
-1168	仟	auto:order:0.401
-1169	扎	auto:best:0.725
+1167	擦	fixed
+1168	仕	fixed
+1169	札	fixed
 1170	殺	auto:best:0.725
 1171	刺	auto:best:0.563
 1172	史	auto:best:0.672
@@ -1261,8 +1261,8 @@ glyph	char	source
 1259	針	fixed
 1260	辱	auto:best:0.519
 1261	震	auto:best:0.370
-1262	展	auto:order:0.432
-1263	伴	auto:order:0.599
+1262	尻	fixed
+1263	伸	fixed
 1264	塵	fixed
 1265	寝	fixed
 1266	樺	auto:order:0.402
@@ -1345,7 +1345,7 @@ glyph	char	source
 1343	駄	auto:order:0.374
 1344	耐	auto:best:0.649
 1345	戴	auto:order:0.390
-1346	帰	fixed
+1346	抜	fixed
 1347	袋	auto:best:0.398
 1348	代	auto:best:0.600
 1349	台	auto:best:0.598
@@ -1402,7 +1402,7 @@ glyph	char	source
 1400	摘	auto:best:0.617
 1401	屠	auto:best:0.558
 1402	渡	auto:best:0.531
-1403	微	auto:order:0.508
+1403	徹	fixed
 1404	登	fixed
 1405	賭	fixed
 1406	途	fixed
@@ -1588,7 +1588,7 @@ glyph	char	source
 1586	唯	auto:best:0.752
 1587	勇	auto:best:0.619
 1588	揺	auto:best:0.486
-1589	晏	auto:order:0.368
+1589	憂	fixed
 1590	溶	fixed
 1591	由	auto:best:0.738
 1592	遊	auto:best:0.498

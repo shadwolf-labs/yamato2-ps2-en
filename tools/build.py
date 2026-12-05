@@ -38,10 +38,17 @@ from game import ORIGINAL, PAD
 NAME_GAP = 5 * entext.UNIT      # pixels between "Name:" and the dialogue
 
 
-def load_en():
+def load_en(tolerant=False):
+    """TOLERANT (dumps and checks only, never the build): skip a file another translator is writing."""
     en = {}
     for path in sorted(glob.glob(os.path.join(EN, "*.json"))):
-        for k, v in json.load(open(path, encoding="utf-8")).items():
+        try:
+            items = json.load(open(path, encoding="utf-8")).items()
+        except ValueError:
+            if not tolerant:
+                raise
+            continue
+        for k, v in items:
             if not k.startswith("_") and v:
                 if k in en and en[k] != v:
                     print("warning: %s translated differently in %s" % (k, os.path.basename(path)))
