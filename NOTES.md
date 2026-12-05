@@ -63,3 +63,16 @@ Same BEC engine as game 1: read ../Game 1/NOTES.md for the formats. Only what di
   our block goes at $65B740. Heap end in dumps during the opening movie and a scene: $1E00000 (limit
   $1F00000): ~1 MB margin, as in game 1 (captures/mem1).
 - Movie sound: 48 kHz stereo PCM (as game 1); 13 movies, 16 minutes (work/audio/movies).
+
+## Battle radio subtitles (tools/battlesubs.py, ported 2026-12-05)
+- Voice files: file table slot 25 = F00, 26-29 = E00-E03 (as game 1). Voice start FUN_0017a200 (game 1
+  $1609C8), called from the script command 0x63 at $17A364 and $17A44C. Voice globals: busy -0x5258(gp),
+  sector -0x50B4(gp) = $64FB3C, file -0x50B0(gp) = $64FB40 (gp = $654BF0): watch:64fb3c in tools/run.py.
+- One main loop ($1739D8: `lw v0, -0x5368(gp)` = frame packet pointer, before the END tag); game 1 had three.
+- Message objects: pool $21AD60, 128 x 0x140 bytes, same fields as game 1; the battle help line is slot 1
+  (x 0x2E0, y 0x1840; flags 3 when shown, 1 while a dialogue box is up). Letter cache add/release
+  $14C838/$14CAE0; upload list $1ACA40.
+- Every clip of E00-E03 (2,252) appears as (sector, count) in dat/sbattle.dat's voice tables; a clip starts
+  with one zero frame at the start of its sector. 2,172 clips are byte-identical to game 1's.
+- Checked in PCSX2 (training battle, test line poked at BSTATE+24): shown in the help line, the help text
+  comes back. Not yet seen with a real voice clip (the training's first step locks the command menu).
