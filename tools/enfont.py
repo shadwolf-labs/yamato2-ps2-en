@@ -25,9 +25,9 @@ SCALE = 4          # render at 4x then reduce, for clean anti-aliasing
 LEVELS = 5         # brightest level used by the game's glyphs
 SPACE = 5          # width of a space (pixels)
 TRACK = 1          # extra pixel between letters
-# Unused placeholder cells of the original font (no message uses them; tools/glyphmap.py shows them as □◯四匚网)
-SLOTS = (list(range(1571, 1638)) + list(range(1520, 1533)) + list(range(1551, 1554)) +
-         list(range(1063, 1071)) + list(range(1127, 1134)) + list(range(561, 567)))
+# Game 2: cells no message uses (tools/textscan over every archive and the program): the 55 empty
+# placeholders first, then unused kanji from the end of the font (work/unused_cells.txt)
+SLOTS = [870, 872, 875, 876, 877, 878, 879, 880, 881, 1674, 1675, 1677, 1678, 1679, 1680, 1681, 1682, 1683, 1684, 1685, 1688, 1689, 1690, 1691, 1692, 1693, 1694, 1695, 1698, 1699, 1700, 1701, 1702, 1703, 1704, 1705, 1706, 1708, 1709, 1710, 1713, 1714, 1715, 1716, 1717, 1718, 1719, 1721, 1722, 1723, 1724, 1725, 1726, 1727, 1728, 1386, 1409, 1411, 1418, 1425, 1429, 1432, 1456, 1460, 1461, 1463, 1465, 1469, 1474, 1476, 1486, 1487, 1489, 1502, 1508, 1509, 1510, 1511, 1512, 1513, 1531, 1539, 1546, 1548, 1561, 1570, 1575, 1576, 1581, 1586, 1604, 1614, 1615, 1635, 1638, 1652, 1653, 1673, 1676, 1686, 1687, 1696, 1697, 1707, 1711, 1712, 1720]
 CHARS = [chr(c) for c in range(0x21, 0x7F)]
 
 

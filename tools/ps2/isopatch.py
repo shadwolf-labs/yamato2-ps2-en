@@ -164,11 +164,13 @@ def _set_place(img, iso, udf, pstart, key, lba, size):
         img.write(fs, fe)
 
 
-def build(original, out, replacements, blank_old=True):
+def build(original, out, replacements, blank_old=True, pad=None):
     """A replaced file that fits is written in place. One that grows stays where it is and the files after it
     on the disc are shifted up to make room, if they are smaller than it (a big archive near the end of the
     disc); otherwise it goes to the end of the image and its old sectors are zeroed. A UDF anchor in the
-    last sector is kept in the (new) last sector."""
+    last sector is kept in the (new) last sector.
+    PAD names a filler file no program reads (e.g. /KAME.INF on a full DVD): a file that must move goes
+    into sectors taken from the end of the filler instead, which shrinks; the image keeps its size."""
     shutil.copyfile(original, out)
     img = Image(out)
     first_end = img.sectors()
@@ -193,6 +195,19 @@ def build(original, out, replacements, blank_old=True):
         if need <= have:
             img.write(lba, data + bytes(have * SECTOR - len(data)))
             new_lba = lba
+        elif pad is not None:
+            pkey = "/" + pad.strip("/").upper()
+            plba, psize = next((l, z) for l, z, k in _file_table(img, iso, udf) if k == pkey)
+            pkeep = (psize + SECTOR - 1) // SECTOR - need
+            if pkeep < 1:
+                raise ValueError("filler %s too small for %s" % (pad, path))
+            new_lba = plba + pkeep
+            _set_place(img, iso, udf, pstart, pkey, plba, pkeep * SECTOR)
+            img.write(new_lba, data + bytes(need * SECTOR - len(data)))
+            if blank_old:
+                for s in range(lba, lba + have, 4096):
+                    img.write(s, bytes(min(4096, lba + have - s) * SECTOR))
+            note = " (moved into %s's space; it keeps %d sectors)" % (pad, pkeep)
         else:
             after = [(l, z, k) for l, z, k in table if l > lba]
             moved = sum((z + SECTOR - 1) // SECTOR for l, z, k in after)

@@ -10,3 +10,7 @@ BOOT = "SLPS_251.61"
 ARCH = {0: "DATA00", 1: "DATA01", 2: "DATA02", 11: "DATA11", 20: "DATA20"}
 ARCH.update({60 + i: "DATAB%02d" % i for i in range(14)})
 ARCH.update({88: "DATAD04", 89: "DATAD05", 90: "DATAR01", 91: "DATAA01"})
+
+# The disc is full (4.70 GB): KAME.INF (1.6 GB of random filler, never read by the program) gives up
+# sectors at its end for files that grow (tools/ps2/isopatch.py pad=).
+PAD = "KAME.INF"

@@ -34,7 +34,7 @@ from archive import Archives, ROOT  # noqa: E402
 EN = os.path.join(ROOT, "script", "en")
 CAT = os.path.join(ROOT, "work", "catalog.json")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from game import ORIGINAL
+from game import ORIGINAL, PAD
 NAME_GAP = 5 * entext.UNIT      # pixels between "Name:" and the dialogue
 
 
@@ -234,6 +234,7 @@ def centred(lines):
 
 
 PACKED = {"dat/organize.dat"}      # files with menus that pack letters by width (entext.SPACES)
+STEPS = []      # picture/movie tools ported to game 2: (module, what it reports)
 
 
 def records(text, first, indent, max_x, y0, step, squeeze=None, scale=1.0, center=None):
@@ -272,25 +273,12 @@ def build(out, jump=None, files_only=False):
     a = Archives()
     font = open(os.path.join(ROOT, "work", "fonto00_en.fnt"), "rb").read()
     a.replace("vrm/fonto00.fnt", font)
-    import title
-    import captions
-    import picwords
-    title.apply(a)
-    captions.apply(a)
-    print(picwords.apply(a), "picture words drawn (script/pictures)")
-    print(picwords.apply_shared(a), "copies of the shared button sheet")
-    import banners
-    print(banners.apply(a), "mission banners")
-    import cards
-    print(cards.apply(a), "story cards")
-    import engu
-    print(engu.apply(a), "reinforcement cards")
-    import recaps
-    print(recaps.apply(a), "recap pages")
-    import tutopages
-    print(tutopages.apply(a), "training manual pages")
-    import moviesubs
-    print(moviesubs.apply(a), "movie subtitles")
+    # Picture and movie steps (game 1's title, captions, picture words, banners, cards, reinforcement
+    # cards, recaps, manual pages, movie subtitles) are switched on here one by one as each is ported to
+    # game 2 (their pictures and addresses differ): STEPS = [(module, label), ...]
+    import importlib
+    for mod, label in STEPS:
+        print(importlib.import_module(mod).apply(a), label)
     report = {"no pointer": [], "too many lines": [], "log row narrowed a lot": [],
               "menu text wider/longer than the Japanese": []}
     logmap = json.load(open(os.path.join(ROOT, "work", "logmap.json"), encoding="utf-8"))
@@ -299,7 +287,7 @@ def build(out, jump=None, files_only=False):
         # battle containers (spa/spd, ~6.6 MB each) are loaded whole into the heap, which had 13.5 MB free
         # in the training battle (NOTES.md "Battle files in memory"): English is appended like elsewhere
         # story scenes and reinforcement scenes (r00_*, most catalogued as dat/dummy.dat@sector: same place)
-        scene = re.match(r"dat/([ad]\d\d_|r00_|dummy\.dat)", name) is not None
+        scene = re.match(r"dat/(a01_|b\d\d_|d0\d_|r00_)", name) is not None
         entext.SPACES = name in PACKED
         new = translate_file(a.read(name), f["messages"], en, report, logmap.get(name), scene)
         entext.SPACES = False
@@ -322,7 +310,7 @@ def build(out, jump=None, files_only=False):
     if files_only:
         return files
     import isopatch
-    isopatch.build(ORIGINAL, out, {p: open(l, "rb").read() for p, l in files.items()})
+    isopatch.build(ORIGINAL, out, {p: open(l, "rb").read() for p, l in files.items()}, pad=PAD)
     return files
 
 

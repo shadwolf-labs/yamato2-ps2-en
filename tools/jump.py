@@ -3,9 +3,9 @@
 Scene jumps for reviews (test discs only, never the release).
 
 The game has a developers' scene player, DATA00 dat/scena.dat: it sets script variable 0x8B to 0, then loads
-entry [0x8B] of its table of 430 scenes (+0x60 offsets -> 28-byte entries "(11<<24|count), sector, name") and
+entry [0x8B] of its table of 735 scenes (game 2; c-chapter entries are not on this disc) (+0x60 offsets -> 28-byte entries "(11<<24|count), sector, name") and
 plays it. A jump disc:
-  - points the title screen's entry in the boot script (dat/system.dat +0x190, "dat/title.dat") at
+  - points the title screen's entry in the boot script (dat/system.dat +0x1C0, "dat/title2.dat") at
     scena.dat, so after the opening movie (Start skips it) the game goes straight to the scene;
   - sets scena.dat's starting value (+0x08) to the scene's number.
 
@@ -22,9 +22,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "ps2"))
 from archive import Archives, ROOT  # noqa: E402
+from game import ORIGINAL, PAD  # noqa: E402
 
-SCENA = (0, 1203, 11)        # archive, sector, count of dat/scena.dat
-TITLE_REF = 0x190            # in dat/system.dat: "count, sector, dat/title.dat"
+SCENA = (0, 3060, 16)        # archive, sector, count of dat/scena.dat (game 2)
+TITLE_REF = 0x1C0            # in dat/system.dat: "count, sector, dat/title2.dat" (game 2)
+TITLE_NAME = b"dat/title2.dat"
 
 
 def scenes(arch=None):
@@ -57,7 +59,7 @@ def apply(a, scene):
         else:
             arch, sec, cnt = a.locate("dat/%s.dat" % scene[7:])
         sysd = bytearray(a.read("dat/system.dat"))
-        assert sysd[TITLE_REF + 8:TITLE_REF + 21] == b"dat/title.dat", "system.dat layout changed"
+        assert sysd[TITLE_REF + 8:TITLE_REF + 8 + len(TITLE_NAME)] == TITLE_NAME, "system.dat layout changed"
         struct.pack_into("<II", sysd, TITLE_REF, (arch << 24) | cnt, sec)
         a.replace("dat/system.dat", bytes(sysd))
         return -1, scene
@@ -71,7 +73,7 @@ def apply(a, scene):
         names[0] = scene + " (in entry 0)"
         scene = 0
     sysd = bytearray(a.read("dat/system.dat"))
-    assert sysd[TITLE_REF + 8:TITLE_REF + 21] == b"dat/title.dat", "system.dat layout changed"
+    assert sysd[TITLE_REF + 8:TITLE_REF + 8 + len(TITLE_NAME)] == TITLE_NAME, "system.dat layout changed"
     struct.pack_into("<II", sysd, TITLE_REF, SCENA[2], SCENA[1])
     sc = bytearray(a.read("dat/scena.dat"))
     idx = scene if isinstance(scene, int) else names.index(scene)
@@ -105,7 +107,7 @@ def main(argv):
     files = a.save(os.path.join(os.path.dirname(os.path.abspath(out)), "jump_files"))
     files.update({p: l for p, l in extra.items() if p not in files})
     reps = {p: open(l, "rb").read() for p, l in files.items()}
-    isopatch.build(ORIGINAL, out, reps)
+    isopatch.build(ORIGINAL, out, reps, pad=PAD)
     print("jump to scene %d (%s) -> %s" % (idx, name, out))
     return 0
 
