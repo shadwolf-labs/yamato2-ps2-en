@@ -29,3 +29,12 @@ Game 1's decisions (../Game 1/docs/DECISIONS.md) carry over unless listed here. 
    tools as in game 1, so game 3 can reuse the tools. Reverse: none needed.
 14. **Drawn sound effects left in Japanese** (katakana effect lettering in scene pictures, e.g. uen/doiefe0h.vrm
    エッ, ポ, クイン): as in game 1, they are part of the artwork. Reverse: add entries to a picture table.
+
+## 15. Battle radio subtitles: game 1's English, by identical clip (2026-12-05, unattended)
+Game 2's battle voice files E00-E03 keep 2,172 of game 1's clips byte for byte; their English is taken from
+game 1's script/battlevoices.tsv (work/bv_port.py) and placed at game 2's positions (every one checked
+against the voice tables in game 2's dat/sbattle.dat). Same rule as game 1: orders and chatter are
+subtitled, radio reports are not (they open the Comm Report window with text). 80 clips are new in game 2:
+49 orders/item/mine lines got English (Whisper transcripts, work/audio/bvnew; to check by ear), E01's new
+report clips none, and 7 unclear clips none (E00_228, E00_253, E03_274/278/287/289/293).
+Reverse: delete rows from script/battlevoices.tsv, or build with YM_BATTLESUBS=0 (no battle subtitles).

@@ -6,13 +6,13 @@ its English is shown in the battle's help line (the line at the bottom of the sc
 back when the voice ends. Built into the same added program block as the movie subtitles (tools/moviesubs.py).
 
 How (NOTES.md "Voice clips" and "Battle subtitles"):
-- VOICE_HOOK replaces the two calls of the voice start ($1609C8: a0 file, a1 sector, a2 sector count) in the
+- VOICE_HOOK replaces the two calls of the voice start ($17A200: a0 file, a1 sector, a2 sector count) in the
   script command 0x63. For an E file (26..29) it looks up (file, sector) in BKEYS. If found and the help
-  line exists (the message object of the pool at $1FFBA0 with flags 3 at x 0x2E0, y 0x1840), it releases
+  line exists (the message object of the pool at $21AD60 with flags 3 at x 0x2E0, y 0x1840), it releases
   the help line's letters from the letter cache, expands our message into BBUF (80-byte records, as the
-  game's), loads its letters ($148250, like script command 0x22 sub 3) and points the object at it.
+  game's), loads its letters ($14C838, like script command 0x22 sub 3) and points the object at it.
 - TICK runs once per frame (replacing the load of the packet pointer just before the frame's END tag in the
-  three main loops). When the voice has ended (busy flag $5F8DC8 = 0) for HOLD frames and the subtitle has
+  three main loops). When the voice has ended (busy flag -0x5258(gp) = 0) for HOLD frames and the subtitle has
   been up MINF frames, it puts the help line back (letters released and reloaded). If the game changed the
   help line meanwhile it has already released ours: nothing to do.
 - Messages: u16 per letter (glyph number; 0x8000|px = a space of px pixels; 0xFFFE new line; 0xFFFF end),
@@ -43,8 +43,12 @@ HOLD = 40                    # frames the line stays after the voice ends (the l
 MINF = 150                   # shortest time on screen (frames)
 TEST = os.environ.get("YM_BSUBTEST") == "1"
 # hooks: address -> (original word, our label)
-HOOKS = {0x160B2C: (0x0C058272, "VOICE_HOOK"), 0x160C14: (0x0C058272, "VOICE_HOOK"),
-         0x10442C: (0x8F82A5D8, "TICK"), 0x104590: (0x8F82A5D8, "TICK"), 0x15B6E8: (0x8F82A5D8, "TICK")}
+# game 2 (found by code matching against game 1: work/codematch.py): voice start $17A200 (game 1 $1609C8),
+# one main loop (game 1 had three copies), packet pointer -0x5368(gp) (game 1 -0x5A28), voice busy
+# -0x5258(gp) (-0x5928), message pool $21AD60 (game 1 $1FFBA0), letter cache $14C838/$14CAE0 ($148250/$1484F8),
+# upload list $1ACA40 ($191A00)
+HOOKS = {0x17A364: (0x0C05E880, "VOICE_HOOK"), 0x17A44C: (0x0C05E880, "VOICE_HOOK"),
+         0x1739D8: (0x8F82AC98, "TICK")}
 
 
 def load():
@@ -140,7 +144,7 @@ def build():
 CODE = r"""
 # ---- battle radio subtitles (tools/battlesubs.py). BSTATE: 0 active, 4 object, 8 its message, 12 its
 # letter count, 16 frames shown, 20 frames since the voice ended, 24 test trigger (test discs), 28 our count
-VOICE_HOOK:                      # a0 voice file, a1 sector, a2 sectors: then on to 0x1609c8
+VOICE_HOOK:                      # a0 voice file, a1 sector, a2 sectors: then on to 0x17a200
     addiu sp, sp, -0x80
     sq    ra, 0(sp)
     sq    s0, 0x10(sp)
@@ -149,7 +153,7 @@ VOICE_HOOK:                      # a0 voice file, a1 sector, a2 sectors: then on
     sq    a0, 0x50(sp)
     sq    a1, 0x60(sp)
     sq    a2, 0x70(sp)
-    lw    t0, -0x5928(gp)        # a voice is playing: the game refuses this one
+    lw    t0, -0x5258(gp)        # a voice is playing: the game refuses this one
     bne   t0, zero, vh_out
     slti  t0, a2, 4              # so does it for clips under 4 sectors
     bne   t0, zero, vh_out
@@ -187,7 +191,7 @@ vh_out:
     lq    a0, 0x50(sp)
     lq    a1, 0x60(sp)
     lq    a2, 0x70(sp)
-    j     0x1609c8
+    j     0x17a200
     addiu sp, sp, 0x80
 
 SHOW:                            # a0 = compact message: shown in the help line (if there is one)
@@ -237,7 +241,7 @@ sh_out:
     jr    ra
     addiu sp, sp, 0x40
 
-TICK:                            # replaces `lw v0, -0x5a28(gp)` (packet pointer) before the END tag
+TICK:                            # replaces `lw v0, -0x5368(gp)` (packet pointer) before the END tag
     addiu sp, sp, -0x20
     sq    ra, 0(sp)
     la    t0, BSTATE
@@ -264,7 +268,7 @@ tk_run:
     lw    t2, 16(t0)
     addiu t2, t2, 1
     sw    t2, 16(t0)
-    lw    t3, -0x5928(gp)        # voice still playing?
+    lw    t3, -0x5258(gp)        # voice still playing?
     beq   t3, zero, tk_quiet
     lw    t4, 20(t0)
     b     tk_out
@@ -284,7 +288,7 @@ tk_out:
     addiu sp, sp, 0x20
     .word 0x70002CA9             # por a1, zero, zero: the replaced delay slot's work, redone
     jr    ra
-    lw    v0, -0x5a28(gp)
+    lw    v0, -0x5368(gp)
 
 KEEP:                            # subtitle up, but the game has changed the help line's message (it
     addiu sp, sp, -0x30          # released ours then): keep its new one for later and show ours again;
@@ -357,7 +361,7 @@ rs_done:
     addiu sp, sp, 0x20
 
 FIND_HELP:                       # -> v0 = the help line: the last shown (flags 3) message object at
-    li    t0, 0x1FFBA0           # x 0x2E0, y 0x1840 (slot 1 is the system help line; a battle's own
+    li    t0, 0x21AD60           # x 0x2E0, y 0x1840 (slot 1 is the system help line; a battle's own
     addiu t1, zero, 128          # comes later), or 0
     move  v0, zero
 fh_loop:
@@ -379,7 +383,7 @@ fh_next:
     jr    ra
     nop
 
-RELEASE:                         # a0 = message: its letters out of the cache (0x1484f8 each)
+RELEASE:                         # a0 = message: its letters out of the cache (0x14cae0 each)
     addiu sp, sp, -0x20
     sq    ra, 0(sp)
     sq    s0, 0x10(sp)
@@ -390,7 +394,7 @@ rl_loop:
     andi  t1, t0, 3
     bne   t1, zero, rl_next
     nop
-    jal   0x1484f8
+    jal   0x14cae0
     lw    a0, 4(s0)
 rl_next:
     b     rl_loop
@@ -401,7 +405,7 @@ rl_done:
     jr    ra
     addiu sp, sp, 0x20
 
-ACQUIRE:                         # a0 = message: letters into the cache (0x148250), as script cmd 0x22/3
+ACQUIRE:                         # a0 = message: letters into the cache (0x14c838), as script cmd 0x22/3
     addiu sp, sp, -0x20
     sq    ra, 0(sp)
     sq    s0, 0x10(sp)
@@ -412,21 +416,21 @@ aq_loop:
     andi  t1, t0, 3
     bne   t1, zero, aq_next
     addiu a1, s0, 24
-    jal   0x148250
+    jal   0x14c838
     lw    a0, 4(s0)
 aq_next:
     b     aq_loop
     addiu s0, s0, 80
 aq_done:
-    lw    t0, -0x5a28(gp)        # packet: call the game's 0x191a00 list, as the game does after uploads
+    lw    t0, -0x5368(gp)        # packet: call the game's 0x1aca40 list, as the game does after uploads
     lui   t1, 0x5000
     sw    t1, 0(t0)
-    li    t1, 0x191A00
+    li    t1, 0x1ACA40
     sw    t1, 4(t0)
     sw    zero, 8(t0)
     sw    zero, 12(t0)
     addiu t0, t0, 16
-    sw    t0, -0x5a28(gp)
+    sw    t0, -0x5368(gp)
     lq    ra, 0(sp)
     lq    s0, 0x10(sp)
     jr    ra

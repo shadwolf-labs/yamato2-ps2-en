@@ -50,8 +50,8 @@ SUBS = os.path.join(HERE, "..", "script", "movies.json")
 CREDITS = os.path.join(HERE, "..", "script", "credits.json")
 TTF = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-Bold.ttf")
 ENABLED = os.environ.get("YM_MOVIESUBS") != "0"     # YM_MOVIESUBS=0 builds without movie subtitles
-BATTLE = os.environ.get("YM_BATTLESUBS") == "1"     # battle radio subtitles share our block (battlesubs.py;
-                                                    # game 2: off until its addresses are ported)
+BATTLE = os.environ.get("YM_BATTLESUBS") != "0"     # battle radio subtitles share our block (battlesubs.py;
+                                                    # game 2 addresses ported 2026-12-05; YM_BATTLESUBS=0 leaves them out)
 
 # movie numbers (index in the path table at 0x5E8658)
 MOVIES = ["SCEN_OPB", "SCEN_G", "SCEN_H", "SCEN_I", "SCEN_J", "SCEN_K", "REM_08", "REM_09", "REM_10", "REM_11",
