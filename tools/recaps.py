@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-"Story so far" pages on the load screen (milestone 8): vrm/arasua00-12.vrm, one per save point, loaded by
+"Story so far" pages on the load screen (milestone 8): game 2 vrm/arasub00-11, arasuc00-09, arasucxx
+(game 1: arasua00-12), one per save point, loaded by
 dat/mload.dat. Each page is a full-screen 640 x 448 picture: white text (dark rim) over an anchor emblem.
 
 Layout (dat/mload.dat sprites at +0x4DBC0): six 8-bit tiles, one 256-colour palette (entry 0):
@@ -28,149 +29,14 @@ TTF = os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-BoldOblique.ttf")
 W, H = 640, 448
 LAYOUT = [(0, (2, 2, 252, 252), (2, 2)), (2, (4, 2, 252, 252), (252, 2)), (4, (4, 2, 142, 252), (500, 2)),
           (6, (2, 4, 252, 198), (2, 252)), (8, (4, 4, 252, 198), (252, 252)), (10, (4, 4, 142, 198), (500, 252))]
-NAMES = ["vrm/arasua%02d.vrm" % i for i in range(13)]
+NAMES = None             # game 2: from script/pictures/recaps.json (arasub00-11, arasuc00-09, arasucxx)
 PX, LINE, GAP, MAX_W, TOP = 14, 21, 9, 604, 60      # letter size, line step, paragraph gap, width, block top
 
-TEXT = [
-    # 00
-    "About a month after the war with the White Comet Empire...\n"
-    "the Gamilas forces led by Dessler were crossing the jet-black void,\n"
-    "bound for their home world, planet Gamilas...\n\n"
-    "Meanwhile, in the solar system, still recovering from the last war,\n"
-    "the fight against the Comet Empire remnants on the eleventh planet\n"
-    "went quietly on...\n"
-    "Then the Yamato, joined by a new crew, set out straight for Jupiter\n"
-    "to take part in the operation against the Comet Empire remnants:\n"
-    "Operation Thunder King...\n\n"
-    "The year: 2201...\n"
-    "The new voyage of the Yamato and Gamilas begins...",
-    # 01
-    "On its way to Jupiter, the Yamato stopped at the asteroid belt\n"
-    "beyond the orbit of Mars to train its new crew...\n\n"
-    "After hard training, carrying a new crew torn between fear and hope,\n"
-    "the Yamato set out again for Jupiter to prepare Operation Thunder King...\n"
-    "But they had no way of knowing yet\n"
-    "that far across the stars,\n"
-    "the planet of their friends was facing a crisis...",
-    # 02
-    "What Dessler found on reaching planet Gamilas\n"
-    "was his home world, ravaged and stripped\n"
-    "of its energy resource, Gamilasium,\n"
-    "and a mysterious fleet surrounding it...\n\n"
-    "Burning with rage, Dessler scattered the enemy fleet, but a giant\n"
-    "enemy ship loaded with condensed Gamilasium ran out of control\n"
-    "and blew planet Gamilas to pieces...\n\n"
-    "And so, with the balance of the twin planets lost,\n"
-    "Iscandar left its orbit\n"
-    "and began to fall\n"
-    "toward its sun, Sanzar...!!",
-    # 03
-    "Joining up with the fleet from Ganymede Base,\n"
-    "the Yamato set out to destroy the Comet Empire remnants\n"
-    "based around Saturn.\n"
-    "But the enemy suddenly invaded Jupiter's space and struck Ganymede Base.\n"
-    "Far from where it had planned, the Yamato\n"
-    "was forced to launch Operation Thunder King early...\n"
-    "In the end the Yamato won a narrow victory,\n"
-    "but the crew could not help being troubled\n"
-    "by the reckless actions of the new recruit Kitano...",
-    # 04
-    "Dessler's fleet, chasing the falling Iscandar,\n"
-    "was attacked by a mysterious black fleet!!\n"
-    "Planning to wipe them out at one stroke with the Dessler Gun,\n"
-    "Dessler hid in the wreckage of his mother planet Gamilas and fought on...\n\n"
-    "But at this rate Iscandar would fall into its sun,\n"
-    "and Starsha and Mamoru Kodai, left in Mother Town,\n"
-    "would burn up with it...\n"
-    "To stop Iscandar's fall and obtain supermassive matter,\n"
-    "Dessler sent his trusted General Taran\n"
-    "on a journey to the ruins of the Sapphire Front...",
-    # 05
-    "From 148,000 light-years away came an urgent message\n"
-    "from their friend Dessler: Iscandar was in danger...\n"
-    "Holding back their impatience, the Yamato pressed on to Saturn...\n"
-    "There they found the wrecks of the Defense Force fleet,\n"
-    "left unburied since the all-out war\n"
-    "against the Comet Empire...\n\n"
-    "Then, picking up a signal sent from the moon Titan,\n"
-    "the Yamato beat off the attacking enemy\n"
-    "and rescued Earth Defense Force engineer Toshiro Oyama...\n\n"
-    "With the Yukikaze, repaired and rebuilt by Oyama, back from the past,\n"
-    "the Yamato took on its new mission: to save Iscandar...!!",
-    # 06
-    "The edge of the Magellanic Cloud... the ruins of the Sapphire Front...\n"
-    "To make the micro black hole\n"
-    "that would stop Iscandar,\n"
-    "General Taran began collecting supermassive matter...\n"
-    "Enduring the long years of humiliation,\n"
-    "and fighting off the enemy alongside the allies who rushed to join him,\n"
-    "Taran went on collecting supermassive matter...\n\n"
-    "Meanwhile, in the solar system, the Yamato, now able to super-warp\n"
-    "thanks to technology brought by Dessler, was about to set out\n"
-    "for the Sanzar system, 148,000 light-years away...!!",
-    # 07
-    "What the Yamato found on reaching Alpha Orionis\n"
-    "was a mysterious black fleet clinging like parasites to Betelgeuse,\n"
-    "devouring its energy.\n"
-    "At this rate the star would go hypernova, and the shock\n"
-    "would put even the solar system in danger of destruction...!!\n\n"
-    "Sensing that this fleet was the same enemy that had attacked Iscandar,\n"
-    "the Yamato beat it\n"
-    "and saved Alpha Orionis from collapse...\n"
-    "And the one who made it possible, to everyone's surprise,\n"
-    "was the engineer they had written off: Tasuke Tokugawa...",
-    # 08
-    "General Taran returned to the Sanzar system with the supermassive matter...\n\n"
-    "But Iscandar had moved into an even closer orbit,\n"
-    "and was about to collide with Astal, the fifth planet...!!\n\n"
-    "To save Iscandar from being destroyed in a collision of planets,\n"
-    "Dessler resolved, in tears, to destroy Astal...\n"
-    "And now, through the micro black hole control\n"
-    "that is the pride of Gamilas,\n"
-    "Iscandar's fall was stopped...!!",
-    # 09
-    "The Rainbow Star Cluster, where they once fought General Domel to the death...\n"
-    "Waiting for the Yamato and its crew when they arrived there was a\n"
-    "surprise attack by a fleet of huge carriers and swarms of carrier planes...!!\n\n"
-    "Endless enemy planes, dark gas that blinded them...\n"
-    "Hardship after hardship struck the new crew.\n"
-    "And when the battle was over,\n"
-    "there they stood, grown a size larger\n"
-    "as space warriors, and as people...!!",
-    # 10
-    "Iscandar had stopped falling into its sun, Sanzar...\n"
-    "But the enemy kept up the pursuit and attacked again!!\n"
-    "To protect Mother Town, Dessler staked his own life\n"
-    "and began a descent into Iscandar's atmosphere...\n"
-    "The Gamilas ships struggled against the enemy attacking from behind.\n"
-    "But at the critical moment...\n"
-    "there appeared the Cosmo Zero, flown by Susumu Kodai!!\n"
-    "The Yamato... the long-awaited Yamato had crossed 148,000 light-years\n"
-    "and arrived at Iscandar!!",
-    # 11
-    "Faced with the Yamato's arrival, the enemy halted its attack on Iscandar\n"
-    "and gathered its fleet...\n"
-    "Leaving Mother Town's defense to Yamamoto and the others,\n"
-    "the Yamato's crew fought on without the Cosmo Tigers, and after a hard\n"
-    "battle, at last sank the giant battleship Pleiades!!\n\n"
-    "But... a huge black shadow blew even that victory away...\n"
-    "Golba, the dreaded automated fortress led by Meldarz,\n"
-    "supreme commander of the Magellanic Front,\n"
-    "appeared before them...!!",
-    # 12
-    "With the giant enemy Golba before them, the time had come\n"
-    "for the two forces of Earth and Gamilas to fight side by side!!\n"
-    "The allied force slipped past the mighty Golba's main gun\n"
-    "and the relentless attacks of its attack craft.\n"
-    "Seeing that their attacks had no effect, Dessler rammed his own ship\n"
-    "into Golba's main gun and told the Yamato to fire on them both...\n"
-    "But just as the Wave-Motion Gun was about to fire...\n"
-    "it was stopped by none other than Starsha herself.\n\n"
-    "...Can Iscandar really be saved...!?\n"
-    "...Is there any way to stand against Golba itself,\n"
-    "which no attack can harm...!?\n\n"
-    "Now, the last battle begins!!",
-]
+import json  # noqa: E402
+_J = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(HERE), "script", "pictures", "recaps.json"),
+                                      encoding="utf-8")).items() if not k.startswith("_")}
+NAMES = sorted(_J)
+TEXT = [_J[n] for n in NAMES]
 
 
 def tiles(d):

@@ -49,11 +49,9 @@ EXTRA = {"uen/engu209.vrm": [("Type M", "Gral II", (57, 90), (70, 243)),
                              ("Type M", "Ihal VIII", (95, 128), (69, 242))]}
 
 # banner (texture 0) by the original picture's checksum: subtitle under "Reinforcements"
-BANNERS = {
-    "6c1d8975": "from Ganymede Base",
-    "62cfbde1": "joining from Titan",
-    "c660ae7a": "joining from the Magellanic Cloud",
-    "e47914bd": "refitted unarmed ship",
+BANNERS = {        # game 2's two banners (game 1's four: Ganymede, Titan, Magellanic Cloud, unarmed ship)
+    "88a4e501": "joining from the Sirius area",          # シリウス宙域より増援
+    "6c7ce79c": "rescued in the Oort Cloud",              # オールト雲にて救助 (engu002, Yukikaze Kai)
 }
 
 

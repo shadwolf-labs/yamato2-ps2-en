@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Story narration cards (milestone 8): uen/story00-19.vrm, white text on black, shown full page in the story.
+Story narration cards (milestone 8): uen/story20-26.vrm (game 2; game 1: story00-19), white text on black, shown full page in the story.
 
 Each card is two "32-bit 128x64" entries that hold 4-bit 256x256 pictures (vrm.decode_packed4); the scene
 files draw them side by side, texels 1..255 of each (e.g. dat/d01_00_s.dat: x 65-319 and 319-573, y 109-363),
@@ -28,101 +28,11 @@ LINE = 23               # line spacing
 GAP = 12                # extra space for a blank line (paragraph)
 MAX_W = 496
 
-# one entry per card, in the order of the file's picture pairs; lines as on the card ("" = paragraph break)
-TEXT = {
-    "uen/story00.vrm": ["Diving into the sea of organic aqua regia:\n"
-                        "a desperate plan to fire the Wave-Motion Gun into the magma...\n\n"
-                        "The Wave-Motion Gun's tremendous blast shakes the planet\n"
-                        "and stirs the magma to life..."],
-    "uen/story01.vrm": ["Countless volcanoes sleeping underground erupt,\n"
-                        "and magma floods the inner shell of planet Gamilas...\n\n"
-                        "The spewing magma swirls and spreads,\n"
-                        "swallowing up the cities..."],
-    "uen/story02.vrm": ["There, the cities were no more...\n"
-                        "There, civilization no longer existed...\n"
-                        "There was nothing but ruins\n"
-                        "and a raging sea of magma...\n\n"
-                        "A victory won by taking every life...\n\n"
-                        "\"It was a sad victory,\"\n"
-                        "reads the ship's log of the time."],
-    "uen/story03.vrm": ["After a long voyage of 148,000 light-years,\n"
-                        "the Yamato reached a place where,\n"
-                        "beneath a divinely shining star,\n"
-                        "two planets awaited them...\n\n"
-                        "Iscandar, the planet they were bound for,\n"
-                        "and its twin, the enemy's home world:\n"
-                        "the planet Gamilas..."],
-    "uen/story04b.vrm": ["In time, the Gamilas Empire,\n"
-                         "ready to fight for its homeland,\n"
-                         "caught the Yamato in a cloud of ferromagnetic ferrite\n"
-                         "and drew it deep into the planet...\n\n"
-                         "Down into a hell of drifting sulfur gas\n"
-                         "and raging seas of acid...",
-                         "The date: May 1, 2200...\n\n"
-                         "A battle that would go down in the records\n"
-                         "as \"the Battle for the Gamilas Homeland\"..."],
-    "uen/story06.vrm": ["The year: 2199...\n\n"
-                        "Gamilas planet bombs had exposed the Earth\n"
-                        "to deadly radioactive contamination,\n"
-                        "and mankind faced extinction..."],
-    "uen/story07.vrm": ["To obtain the radiation remover \"Cosmo DNA,\"\n"
-                        "the Space Battleship Yamato set out\n"
-                        "onto the great ocean of space...\n\n"
-                        "To shorten its 148,000-light-year voyage,\n"
-                        "it was about to make its first warp test\n"
-                        "in Earth orbit..."],
-    "uen/story08.vrm": ["And so, the Yamato made\n"
-                        "the first warp in human history...\n\n"
-                        "It was the starting point\n"
-                        "of a voyage of 148,000 light-years...\n"
-                        "and the beginning of the many trials\n"
-                        "that fate held for the ship called Yamato..."],
-    "uen/story09.vrm": ["The date: October 10, 2199..."],
-    "uen/story10.vrm": ["To obtain the radiation remover \"Cosmo DNA,\"\n"
-                        "the Space Battleship Yamato sailed on\n"
-                        "toward Iscandar, 148,000 light-years away...\n\n"
-                        "But with the Magellanic Cloud before them,\n"
-                        "they were about to face their strongest enemy yet..."],
-    "uen/story11.vrm": ["His name was General Domel...\n\n"
-                        "Victor of countless battlefields,\n"
-                        "a Gamilas hero who had never lost a battle,\n"
-                        "and supreme commander of the invasion of the galaxy..."],
-    "uen/story12.vrm": ["The date: March 16, 2200...\n\n"
-                        "The battle remembered as\n"
-                        "\"the Battle of the Rainbow Star Cluster\"..."],
-    "uen/story13.vrm": ["The Yamato survived Domel's lightning tactics\n"
-                        "with the instant matter transporter...\n\n"
-                        "But Domel, his carriers lost and his defeat certain,\n"
-                        "latched onto the third bridge under the Yamato\n"
-                        "and resolved to blow himself up..."],
-    "uen/story14.vrm": ["In this battle,\n"
-                        "the Yamato lost many of its crew.\n\n"
-                        "The words spoken at the space funeral\n"
-                        "by the Yamato's captain, Juzo Okita,\n"
-                        "remain in the Yamato's log to this day..."],
-    "uen/story15.vrm": ["\"To all the brave men who gave their lives for Earth...\n"
-                        "Your hearts will live again in ours\n"
-                        "and become the strength of Earth's tomorrow.\n"
-                        "We will never forget you...\"\n"
-                        "he said..."],
-    "uen/story16.vrm": ["What did the stars of the Rainbow Star Cluster think,\n"
-                        "watching the Yamato and Gamilas fight to the death...?\n"
-                        "The beautiful stars shone on\n"
-                        "as if nothing had happened...\n\n"
-                        "The date: March 16, 2200..."],
-    "uen/story17.vrm": ["The date: December 3, 2199...\n\n"
-                        "Having left the solar system, the Yamato\n"
-                        "was crossing the region of Alpha Orionis\n"
-                        "to escape the Orion Arm and leave the galaxy..."],
-    "uen/story18.vrm": ["And so, the Yamato and its crew\n"
-                        "slipped through the fearsome trap of Alpha Orionis...\n\n"
-                        "But even so..."],
-    "uen/story19.vrm": ["But... the hard voyage that beset the Yamato\n"
-                        "was wearing down, moment by moment,\n"
-                        "the body of Juzo Okita, its captain\n"
-                        "and the father of the Yamato family...\n\n"
-                        "The date was December 3, 2199..."],
-}
+# one entry per card, in the order of the file's picture pairs; lines as on the card ("" = paragraph break).
+# game 2: the text is in script/pictures/story.json (game 1's cards were story00-19, kept in its own copy)
+import json  # noqa: E402
+TEXT = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(HERE), "script", "pictures", "story.json"),
+                                        encoding="utf-8")).items() if not k.startswith("_")}
 
 
 def render_card(text):
