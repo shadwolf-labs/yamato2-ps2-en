@@ -19,9 +19,29 @@
   for the user's review.
 - Names to confirm (DECISIONS.md 11): Commodore Sargrass, Holy Leader Scaldart, Sada, the Black Fleet.
 
+**Finished later the same night (movies)**
+- Movie subtitles: 94 lines over 12 movies (script/movies.json from tools/movies_src.py), drawn by the
+  game like game 1 (no re-encoding). Seen in PCSX2 on the opening; the game returns to the title after.
+- Trailer (SCEN_Y02) title caption in the top bar. The opening theme song is not subtitled (rule).
+- Opening staff crawl (SCEN_OPB): English scrolls in the black bar with the Japanese (seen).
+- Ending staff roll (SCEN_K, 2 min after the last scene): every line in English, one black box per block
+  of lines so the pictures beside the cast stay visible; synced in PCSX2 (picture is 3 frames ahead of our
+  counter: measured and corrected), last still frame in English too (captures/m9/kroll2/sheet.png).
+
+**Learned (movies)**
+- SCEN_K is 640x360 (letterboxed), not 640x480. Its roll moves 1.511 px a frame from frame 4200 and stops
+  at 10641 (decoded-movie frames).
+- Test switch: YM_MOVIESWAP=SCEN_K YM_SUBTEST=SCEN_K=SCEN_OPB makes the opening play another movie with its
+  subtitles (test discs only).
+
+**For the user to check by ear** (transcripts marked `# ?` in tools/movies_src.py): REM_11 last line;
+SCEN_G "Chief of Staff!" and "Commander, never mind me... Yuki..."; SCEN_I repeated line; SCEN_J second
+line; SCEN_K first line. Two garbled lines (REM_12 at 35.8 s, part of SCEN_I) were left out. Ending-roll
+staff readings new to game 2 (Cel Painting, Cel Special Effects, Backgrounds) are guesses from the kanji.
+
 **Next**
-- Movie subtitles and opening credits; battle radio subtitles; other small pictures (tuzuku, white, e_title,
-  doiefe, trp_b, area_b, hikitugi, ranku, kuria).
+- Battle radio subtitles (battlesubs.py: game 1's addresses, to port) and voice clips; other small
+  pictures (trp_b, area_b, hikitugi, ranku, kuria, ground-combat screens).
 
 ## 2026-12-04
 **Finished**
