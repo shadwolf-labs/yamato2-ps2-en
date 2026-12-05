@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Print the messages of sub-files for translating: key, Japanese, English (if any), in file order.
+Print the messages of sub-files for translating: key, [speaker] (from the scene script, when known),
+Japanese, English (if any), in file order.
 Messages whose text first appears elsewhere are marked "= key" (translate them there once).
 With --json FILE, writes a skeleton script/en/FILE.json with the new keys (existing English kept).
 
@@ -26,6 +27,7 @@ def main(argv):
     cat = json.load(open(CAT, encoding="utf-8"))["files"]
     en = load_en()
     skel = {}
+    names = {m["key"]: m["ja"].rstrip("：") for f in cat.values() for m in f["messages"] if m["ja"].endswith("：")}
     for f in argv:
         name = "dat/%s.dat" % f
         print("##", f)
@@ -34,7 +36,8 @@ def main(argv):
                 continue
             own = m["key"].startswith(f + ":")
             mark = "" if own else "= "
-            print("%s%s\t%s\t%s" % (mark, m["key"], m["ja"], en.get(m["key"], "")))
+            sp = "/".join(names.get(k, "?") for k in m.get("speaker", []) if k)
+            print("%s%s\t%s%s\t%s" % (mark, m["key"], "[%s] " % sp if sp else "", m["ja"], en.get(m["key"], "")))
             if own:
                 skel[m["key"]] = en.get(m["key"], "")
     if out:
