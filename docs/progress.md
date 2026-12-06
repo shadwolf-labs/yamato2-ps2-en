@@ -1,5 +1,13 @@
 # Progress (game 2)
 
+## 2026-12-06 (ear-check page)
+**Finished**
+- tools/earreview.py set up for game 2 (same page as game 1): work/review/index.html, 7 movie moments
+  (REM_11, REM_12, SCEN_G, SCEN_I x2, SCEN_J, SCEN_K) with the clip, the question, our English and what the
+  computer heard, answer buttons and "Copy my answers". Clips checked: picture and sound present.
+
+**Next** the user's answers from the page; then play-through, SLPS-25162 patch, release (ask first).
+
 ## 2026-12-05 (picture sweep, asked by the user)
 **Finished**
 - Every texture of every picture file (.vrm/.pac) drawn after translation and looked at (tools/sweep.py;
