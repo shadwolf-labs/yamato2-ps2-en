@@ -12,10 +12,13 @@ M = {
  "REM_09": [(3.04, 6.0, "Well done.")],
  "REM_10": [(0.56, 3.2, "All ships, prepare to fire!"),
             (3.2, 6.02, "Pour all your anger into it and fire until your energy runs out!")],
- "REM_11": [(7.38, 10.8, "Yamato, if you're alive, listen to me."), (10.8, 13.2, "We have lost."),
-            (13.2, 16.4, "But Yamato, you must not die."),
-            (16.4, 20.4, "Live... live, and fight to the very end."),
-            (20.4, 24.72, "Earth's future rests on your shoulders... Kodai...!")],          # ? last line
+ # REM_11 (Battle of Saturn, Hijikata's last message): times re-heard 2026-12-06 (large-v3, float32);
+ # Kodai's shout "Hijikata-san!" (heard "kijigasasutaa") confirmed by the user's ear.
+ "REM_11": [(7.38, 10.0, "Yamato, if you're alive, listen to me."), (10.0, 12.04, "We have lost."),
+            (12.52, 14.22, "But Yamato, you must not die."),
+            (14.98, 18.1, "Live... live, and fight to the very end."),
+            (18.76, 21.92, "The fate of Earth rests on your shoulders."), (22.5, 23.2, "Kodai!"),
+            (23.5, 24.9, "Mr. Hijikata!"), (37.96, 39.54, "Mr. Hijikata!")],
  "REM_12": [(3.9, 8.0, "Farewell, Yamato. Good luck."), (9.26, 10.88, "Fire in 10 seconds!"),
             (12.4, 14.28, "Warp in 10 seconds!"), (15.0, 24.6, "9, 8, 7, 6, 5, 4, 3, 2, 1... Fire!"),
             (24.84, 25.84, "Warp!"), (51.17, 52.59, "All right! It worked!"), (52.83, 53.79, "Charge!"),

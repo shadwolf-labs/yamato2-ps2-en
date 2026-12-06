@@ -6,7 +6,13 @@
   (REM_11, REM_12, SCEN_G, SCEN_I x2, SCEN_J, SCEN_K) with the clip, the question, our English and what the
   computer heard, answer buttons and "Copy my answers". Clips checked: picture and sound present.
 
-**Next** the user's answers from the page; then play-through, SLPS-25162 patch, release (ask first).
+- Item 1 answered by the user: REM_11 (Battle of Saturn) ends with Hijikata's "...Kodai!" then Kodai shouting
+  "Hijikata-san!" (heard by the computer as "kijigasasutaa"), twice (0:23, 0:38). Re-heard with large-v3 at
+  float32 (the default float16 fails on this GPU: cuBLAS NOT_SUPPORTED) for better timings; subtitles now
+  "The fate of Earth rests on your shoulders." / "Kodai!" / "Mr. Hijikata!" x2. test_j.iso rebuilt, isocheck OK;
+  not yet seen playing in PCSX2 (REM_11 plays in memory mission d04).
+
+**Next** the user's answers for items 2-7; then play-through, SLPS-25162 patch, release (ask first).
 
 ## 2026-12-05 (picture sweep, asked by the user)
 **Finished**

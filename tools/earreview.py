@@ -27,10 +27,10 @@ FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 # (movie, from s, to s, question). Game 2: the lines marked "# ?" in tools/movies_src.py, plus the spots
 # left out because the computer heard nonsense.
 MOVIES = [
-    ("REM_11", 5, 27, "The last line is unsure. The computer heard \"...chikyuu wo ou naraba, kimitachi no kata ni "
-                      "modotte iku no da, Kodai kijigatasutaa!\" (half nonsense). We wrote \"Earth's future rests on "
-                      "your shoulders... Kodai...!\" What is said after \"fight to the very end\", and what comes "
-                      "after Kodai's name?"),
+    ("REM_11", 5, 41, "DONE (your answer): after Hijikata's \"Kodai!\", Kodai shouts \"Hijikata-san!\" (the computer "
+                      "heard \"kijigasasutaa\"), at 0:23 and again at 0:38 as the Andromeda blows up. Now subtitled "
+                      "\"Mr. Hijikata!\" both times (as in memory mission d04), and Hijikata's line before it is now "
+                      "\"The fate of Earth rests on your shoulders.\" Only if you like: do the timings look right?"),
     ("REM_12", 33, 41, "Left out: at 0:35 the computer heard \"hatten kaishi! kaihei shidou!\" (makes no sense; "
                        "maybe a launch or warp order). Is a line spoken here, and what is it?"),
     ("SCEN_G", 51, 62, "Two unsure lines. At 0:53 the computer heard \"sanpouchou!\"; we read it as \"Chief of "
