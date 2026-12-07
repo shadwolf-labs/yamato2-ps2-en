@@ -23,4 +23,7 @@ Feedback from the user's viewings: date, scenes (at most two per viewing), what 
 - Names: not answered (kept as they are).
 - Battle clips (all 56): the user hears clear Japanese but can't translate: all to be re-heard with several
   speech tools (large-v2, large-v3, Kotoba-Whisper v2.0 downloaded to Purfview's _models). First run stopped
-  by Claude Code for low memory (4 of 56 clips done): to restart when the user says so.
+  by Claude Code for low memory (4 of 56 clips done); restarted at the user's go-ahead 2026-12-07, one model at a time.
+  Result: large-v2 and large-v3 agree with our English on all 49 "new" clips (no change needed); the 7 clips
+  with no English were added (E00_228 Begin flight!, E00_253 Stop!, E03_274/278/287/293 We've touched a mine,
+  E03_289 Mine spotted!). Kotoba-Whisper crashed (segfault) on GPU and CPU, not used.

@@ -1,5 +1,17 @@
 # Progress (game 2)
 
+## 2026-12-07 (battle radio clips re-heard, asked by the user)
+- Finished: all 56 battle radio clips new to game 2 run through two speech models (large-v2, large-v3; clips padded
+  with 0.5 s of silence). Both agree with our English on the 49 already subtitled: no change. The 7 with no
+  English are now in script/battlevoices.tsv: E00_228 飛行開始! "Begin flight!"; E00_253 停止だ! "Stop!" (large-v3
+  heard テスト!, but its neighbours E00_252/254 are stop orders); E03_274/278/287/293 機雷に接触しました "We've touched
+  a mine"; E03_289 機雷を発見! "Mine spotted!". test_j.iso rebuilt, isocheck OK.
+- Also fixed: REM_12 "All right! It worked!" and "Charge!" had been swallowed by a comment in ff7edae; restored
+  (110 movie subtitles).
+- Learned: Kotoba-Whisper v2.0 (faster-whisper format) segfaults in Purfview's faster-whisper-xxl on GPU and CPU.
+  Running the three models together ran the PC out of memory: run one model at a time.
+- Next: hear the battle radio with real voices in a playthrough (the 7 new lines included).
+
 ## 2026-12-06 (ear-check page)
 **Finished**
 - tools/earreview.py set up for game 2 (same page as game 1): work/review/index.html, 7 movie moments
