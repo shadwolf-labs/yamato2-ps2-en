@@ -1,5 +1,14 @@
 # Progress (game 2)
 
+## 2026-12-07 (release 1.0, asked by the user)
+- Finished: tools/release.py + tools/vcdiff.py (copied from game 3, title and Redump MD5 changed) built the release
+  disc without test switches and made the patch work/release/...(Shokai Genteiban) [English 1.0].xdelta, 113.1 MB;
+  applied to the Redump image it gives the translated disc exactly (CRC32 5EFB4D23, MD5
+  c1b3b3c5c889c9c8a3fc4ef46271e820). Release disc boots in PCSX2 (captures/rel10: logo, opening with English
+  credits). README.md with three screenshots. Pushed to shadwolf-labs/yamato2-ps2-en, release v1.0.
+- Not covered: the regular edition SLPS-25162 (needs that disc image); README says the patch is for SLPS-25161.
+- Next: a 1.1 if the user finds anything in play; the SLPS-25162 patch if they get that image.
+
 ## 2026-12-07 (battle radio clips re-heard, asked by the user)
 - Finished: all 56 battle radio clips new to game 2 run through two speech models (large-v2, large-v3; clips padded
   with 0.5 s of silence). Both agree with our English on the 49 already subtitled: no change. The 7 with no

@@ -4,15 +4,15 @@
 |---|---|---|
 | 1 | Tools set up, disc read, font table, English letters in the font | done |
 | 2 | First English scene on screen (proof) | done (captures/m3, m7) |
-| 3 | Whole script translated (story, battles, menus, memory card) | done, unreviewed |
-| 4 | Check scenes, menus, save list, log rows, r00 reinforcement scenes in PCSX2 | started |
-| 5 | Title screen: English subtitle + "Translation by shadwolf-labs" (title2/title3.dat) | to do |
-| 6 | Picture words: name captions (e.g. Kazan's), banners, cards, recaps, tutorial pages | to do |
-| 7 | Movie subtitles (moviesubs.py addresses to re-find) + English for the opening credits | to do |
-| 8 | Battle radio subtitles (battlesubs.py addresses) | to do |
-| 9 | Voice check, memory check of battle files | to do |
-| 10 | User reviews (two scenes per viewing), fixes | to do |
-| 11 | xdelta patch v1.0, GitHub release (ask first) | to do |
+| 3 | Whole script translated (story, battles, menus, memory card) | done |
+| 4 | Check scenes, menus, save list, log rows, r00 reinforcement scenes in PCSX2 | done |
+| 5 | Title screen: English subtitle + "Translation by shadwolf-labs" (title2/title3.dat) | done |
+| 6 | Picture words: name captions (e.g. Kazan's), banners, cards, recaps, tutorial pages | done |
+| 7 | Movie subtitles (moviesubs.py addresses to re-find) + English for the opening credits | done |
+| 8 | Battle radio subtitles (battlesubs.py addresses) | done |
+| 9 | Voice check, memory check of battle files | done |
+| 10 | User reviews (two scenes per viewing), fixes | done (review rounds 1-2, battle clips re-heard) |
+| 11 | xdelta patch v1.0, GitHub release (ask first) | done: v1.0 (first-press edition) |
 
 ## User decisions (2026-12-04)
 1. English title: **"Counterattack of the Dark Nebula Empire"**.
