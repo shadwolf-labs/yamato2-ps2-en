@@ -29,10 +29,12 @@ FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 MOVIES = [
     ("REM_11", 5, 41, "DONE (your answer): after Hijikata's \"Kodai!\", Kodai shouts \"Hijikata-san!\" (the computer "
                       "heard \"kijigasasutaa\"), at 0:23 and again at 0:38 as the Andromeda blows up. Now subtitled "
-                      "\"Mr. Hijikata!\" both times (as in memory mission d04), and Hijikata's line before it is now "
+                      "\"Hijikata!\" both times (your choice: \"Mr.\" did not fit the yell), and Hijikata's line before it is now "
                       "\"The fate of Earth rests on your shoulders.\" Only if you like: do the timings look right?"),
-    ("REM_12", 33, 41, "Left out: at 0:35 the computer heard \"hatten kaishi! kaihei shidou!\" (makes no sense; "
-                       "maybe a launch or warp order). Is a line spoken here, and what is it?"),
+    ("REM_12", 13, 41, "DONE (your answer): at 0:35 it is the order to evade the ship coming at them, 反転開始! 回避運動! "
+                       "\"Turn about! Evasive action!\" (the computer heard \"hatten kaishi! kaihei shidou!\"). The "
+                       "countdown before it now shows one number at a time (your rule). Only if you like: does each "
+                       "number appear as it is said?"),
     ("SCEN_G", 51, 62, "Two unsure lines. At 0:53 the computer heard \"sanpouchou!\"; we read it as \"Chief of "
                        "Staff!\" (参謀長). At 0:57 it heard \"joukan, watashi no koto yori, ane wo...\"; we wrote "
                        "\"Commander, never mind me... Yuki...\" Is it \"Commander\" (長官), and is the last word "

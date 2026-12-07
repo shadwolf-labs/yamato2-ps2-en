@@ -84,3 +84,13 @@ wall signs 第一 安全 "Safety First" and 南部重工業 "Nanbu Heavy Industr
 name on Okita's plaque (em02100/em02500; its English lines are already the game's), the 宇宙戦艦ヤマト logos,
 the title screen's unused 総設定/原作 pieces and the copyright line, doiefe sound effects (14). Reverse:
 add specs for them (they are ordinary 8-bit textures: a tool like goglow.py would be needed).
+
+21. **Kodai's dying-moment shouts in REM_11 are plain "Hijikata!"** (2026-12-06, user's choice): he says
+"Hijikata-san!" as the Andromeda blows up, and "Mr." doesn't fit a desperate yell. Only these two movie
+shouts; elsewhere -さん stays "Mr." (decision 6, GLOSSARY). Reverse: tools/movies_src.py REM_11, rerun it, rebuild.
+
+22. **Spoken countdowns show one number at a time** (2026-12-06, user's rule, for every game): never a whole
+"9, 8, 7..." in one subtitle; each number appears as it is said. Done for REM_12 (9...1, Fire!) and SCEN_H
+(4...1). The only other number runs on the disc are story text boxes (b07 "7...1...9...2..." code read off a note,
+b08 "...15... 20... ...25 of them!!" missile count): one Japanese message each, shown whole the same way in
+Japanese; left as they are, for the user to confirm. Reverse: tools/movies_src.py, rerun it, rebuild.

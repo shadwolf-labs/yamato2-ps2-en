@@ -9,10 +9,18 @@
 - Item 1 answered by the user: REM_11 (Battle of Saturn) ends with Hijikata's "...Kodai!" then Kodai shouting
   "Hijikata-san!" (heard by the computer as "kijigasasutaa"), twice (0:23, 0:38). Re-heard with large-v3 at
   float32 (the default float16 fails on this GPU: cuBLAS NOT_SUPPORTED) for better timings; subtitles now
-  "The fate of Earth rests on your shoulders." / "Kodai!" / "Mr. Hijikata!" x2. test_j.iso rebuilt, isocheck OK;
+  "The fate of Earth rests on your shoulders." / "Kodai!" / "Hijikata!" x2 (user: "Mr." doesn't fit the yell; DECISIONS 21). test_j.iso rebuilt, isocheck OK;
   not yet seen playing in PCSX2 (REM_11 plays in memory mission d04).
 
-**Next** the user's answers for items 2-7; then play-through, SLPS-25162 patch, release (ask first).
+- Item 2 answered by the user: REM_12 at 0:35 is the evade order, now "Turn about! Evasive action!"
+  (反転開始! 回避運動!). User's rule: countdowns one number at a time (DECISIONS 22): REM_12 and SCEN_H split
+  (REM_12's numbers found on a voice-only track, -ff_voc mdx_kim2: a steady 1 s count). Seen in PCSX2 with
+  the opening swapped for REM_12 (captures/m10/r12/sheet_a.png, sheet_b.png): 9 to 1, Fire!, Warp!, the evade
+  line. test_j.iso rebuilt normally afterwards, isocheck OK.
+- Open for the user: b07 "7...1...9...2..." and b08 "...15... 20... ...25" are story text boxes (one message
+  each); left whole.
+
+**Next** the user's answers for items 3-7; then play-through, SLPS-25162 patch, release (ask first).
 
 ## 2026-12-05 (picture sweep, asked by the user)
 **Finished**
