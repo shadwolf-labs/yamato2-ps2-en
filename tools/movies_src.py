@@ -36,8 +36,8 @@ M = {
             (28.04, 31.46, "Yuki! Hang on! Yuki!"), (35.44, 36.4, "Yuki!"),
             (37.98, 39.1, "Kodai, you can't!"), (39.14, 40.2, "Yuki!"),
             (40.94, 43.16, "Kodai, you have to..."), (43.36, 45.48, "Kodai, you have to come back for me..."),
-            (53.08, 54.36, "Chief of Staff!"),                                                   # ?
-            (56.7, 61.18, "Commander, never mind me... Yuki..."),                                  # ?
+            (53.08, 54.36, "Chief of Staff!"),          # 参謀長! the Commander, as the Chief of Staff is shot (user's ear)
+            (56.7, 61.18, "Commander, never mind me... Go, see to it..."),  # 長官、私のことより、あれを... (user: no "Yuki")
             (64.14, 70.48, "So there is still hope left after all."),
             (72.4, 74.46, "We're counting on you, Kodai!")],
  "SCEN_H": [(0.76, 4.78, "Attention all hands! The Yamato will now set out for the enemy's home planet!"),
@@ -50,9 +50,12 @@ M = {
             (42.95, 44.89, "Connect the flywheel!"), (45.01, 46.45, "Wave-Motion Engine, ignition!"),
             (49.51, 51.0, "Yamato, launch!")],
  "SCEN_I": [(1.12, 2.24, "There it is."),
+            # re-heard 2026-12-06 on the voice-only track (kim2), cut to the speech, large-v2 on CPU:
+            (3.7, 5.4, "Leader, I'm going in first!"),   # 隊長、お先に! (first pass: "ajoo, mou saki ni")
+            (5.6, 7.9, "You bastard!"),                  # この野郎! (first pass: "doko no yarou")
             (8.4, 11.02, "Shiina, you back up Sakamoto!"), (11.56, 12.4, "Roger!"),
             (13.7, 16.92, "Everyone, we're cutting straight through! Follow Sakamoto and Shiina!"),
-            (41.42, 44.22, "Shiina, you back up Sakamoto!"),                                     # ? repeat
+            # 41.4 s: no speech (an explosion; the repeat was a machine hallucination, user's ear)
             (49.59, 50.57, "We did it!")],
  "SCEN_J": [(0.82, 4.0, "Enemy shells have pierced the power reactor! The explosions are spreading!"),
             (6.16, 10.66, "Wh-why...? How could this Gorba lose to Earth's...")],                  # ?

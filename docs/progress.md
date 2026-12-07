@@ -20,7 +20,16 @@
 - b07 "7...1...9...2..." and b08 "...15... 20... ...25" (story text boxes, one message each): left whole,
   user confirmed.
 
-**Next** the user's answers for items 3-7; then play-through, SLPS-25162 patch, release (ask first).
+- Items 3-7 answered (REVIEW_LOG.md round 1); SCEN_G and SCEN_I fixed; test_j.iso rebuilt, isocheck OK.
+- Disk cleanup (user's request): deleted work/build, jump_files (both remade by each build), work/frames
+  (credit-roll measuring, done), work/g1voice, captures/m3, boot, font (~2.8 GB). The build still works.
+- Found: 7 battle radio clips new to game 2 have no English (E00_228, E00_253, E03_274/278/287/289/293).
+- Review round 2 (tools/earreview.py ROUND 2, work/review/index.html): 6 movie items, 56 battle clips, 4 names.
+- Learned: the graphics card is shared with other sessions; Whisper on the explosion-heavy SCEN_I loops.
+  Cut the speech out of the voice-only track (-ff_voc mdx_kim2 --ff_dump) and run it on the CPU
+  (--device cpu --compute_type int8 --vad_filter False): that found the missing pilot lines.
+
+**Next** the user's round 2 answers; then play-through, SLPS-25162 patch, release (ask first).
 
 ## 2026-12-05 (picture sweep, asked by the user)
 **Finished**
