@@ -1,5 +1,10 @@
 # Progress (game 2)
 
+## 2026-12-07 (cleanup after release, approved by the user)
+- Deleted (~7.8 GB): test_j.iso (rebuild: python -X utf8 tools/build.py test_j.iso), work/build, work/release
+  (patch is on GitHub), work/review, every captures folder except pcsx2, the Kotoba-Whisper model, scratch files.
+  Kept: the original .iso, work/disc, work/audio, captures/pcsx2, the large-v2/v3 models.
+
 ## 2026-12-07 (release 1.0, asked by the user)
 - Finished: tools/release.py + tools/vcdiff.py (copied from game 3, title and Redump MD5 changed) built the release
   disc without test switches and made the patch work/release/...(Shokai Genteiban) [English 1.0].xdelta, 113.1 MB;
