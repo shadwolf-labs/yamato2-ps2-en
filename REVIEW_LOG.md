@@ -16,3 +16,11 @@ Feedback from the user's viewings: date, scenes (at most two per viewing), what 
 - SCEN_J, SCEN_K: good as is.
 - Round 2 page made: the fixes above to confirm, SCEN_I's remaining voices, 56 battle radio clips new to game 2
   (7 with no English yet), 4 names.
+
+## 2026-12-06, round 2 answers
+- REM_11: the 0:38 "Hijikata!" had no voice: removed. REM_12, SCEN_G, SCEN_I 0:00-0:18: right.
+- SCEN_I 0:18-0:26 and 0:33-0:49: nothing said (explosions): no subtitles there.
+- Names: not answered (kept as they are).
+- Battle clips (all 56): the user hears clear Japanese but can't translate: all to be re-heard with several
+  speech tools (large-v2, large-v3, Kotoba-Whisper v2.0 downloaded to Purfview's _models). First run stopped
+  by Claude Code for low memory (4 of 56 clips done): to restart when the user says so.

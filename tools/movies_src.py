@@ -18,7 +18,7 @@ M = {
             (12.52, 14.22, "But Yamato, you must not die."),
             (14.98, 18.1, "Live... live, and fight to the very end."),
             (18.76, 21.92, "The fate of Earth rests on your shoulders."), (22.5, 23.2, "Kodai!"),
-            (23.5, 24.9, "Hijikata!"), (37.96, 39.54, "Hijikata!")],
+            (23.5, 24.9, "Hijikata!")],   # 0:38: nothing said (user, round 2)
  "REM_12": [(3.9, 8.0, "Farewell, Yamato. Good luck."), (9.26, 10.88, "Fire in 10 seconds!"),
             (12.4, 14.28, "Warp in 10 seconds!"),
             # countdown: one number per subtitle (user's rule, DECISIONS 22); a steady 1 s count found on the
