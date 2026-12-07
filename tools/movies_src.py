@@ -27,7 +27,8 @@ M = {
             (19.15, 20.1, "5..."), (20.15, 21.15, "4..."), (21.2, 22.15, "3..."), (22.2, 23.0, "2..."),
             (23.05, 23.55, "1..."), (23.6, 24.7, "Fire!"),
             (24.84, 25.84, "Warp!"),
-            (35.78, 38.22, "Turn about! Evasive action!"),   # 反転開始! 回避運動! (heard "hatten kaishi! kaihei shidou!"; user's ear) (51.17, 52.59, "All right! It worked!"), (52.83, 53.79, "Charge!"),
+            (35.78, 38.22, "Turn about! Evasive action!"),   # 反転開始! 回避運動! (heard "hatten kaishi! kaihei shidou!"; user's ear)
+            (51.17, 52.59, "All right! It worked!"), (52.83, 53.79, "Charge!"),
             (55.67, 61.11, "Impressive, Yamato. But I won't let a single one of you leave here alive.")],
  "REM_15": [(2.74, 8.6, "148,000 light-years from Earth, the war with the mysterious enemy that attacked Iscandar,"),
             (8.6, 15.1, "the Dark Nebula Empire, was brought to an end by the Yamato and Dessler."),
