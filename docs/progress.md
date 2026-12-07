@@ -17,8 +17,8 @@
   (REM_12's numbers found on a voice-only track, -ff_voc mdx_kim2: a steady 1 s count). Seen in PCSX2 with
   the opening swapped for REM_12 (captures/m10/r12/sheet_a.png, sheet_b.png): 9 to 1, Fire!, Warp!, the evade
   line. test_j.iso rebuilt normally afterwards, isocheck OK.
-- Open for the user: b07 "7...1...9...2..." and b08 "...15... 20... ...25" are story text boxes (one message
-  each); left whole.
+- b07 "7...1...9...2..." and b08 "...15... 20... ...25" (story text boxes, one message each): left whole,
+  user confirmed.
 
 **Next** the user's answers for items 3-7; then play-through, SLPS-25162 patch, release (ask first).
 

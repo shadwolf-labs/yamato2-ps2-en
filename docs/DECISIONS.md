@@ -93,4 +93,4 @@ shouts; elsewhere -さん stays "Mr." (decision 6, GLOSSARY). Reverse: tools/mov
 "9, 8, 7..." in one subtitle; each number appears as it is said. Done for REM_12 (9...1, Fire!) and SCEN_H
 (4...1). The only other number runs on the disc are story text boxes (b07 "7...1...9...2..." code read off a note,
 b08 "...15... 20... ...25 of them!!" missile count): one Japanese message each, shown whole the same way in
-Japanese; left as they are, for the user to confirm. Reverse: tools/movies_src.py, rerun it, rebuild.
+Japanese; left as they are (user confirmed 2026-12-06). Reverse: tools/movies_src.py, rerun it, rebuild.
