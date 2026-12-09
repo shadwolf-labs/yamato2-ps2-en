@@ -9,6 +9,8 @@
 - Learned: the title sheets are almost full; the line had to be squeezed (12 px at 88 %). Free space left: NOTES.md.
 - Not seen: the after-clearing title screen (title3), which gets the same edit (atlas preview checked only).
 - Next: unchanged (fixes the user finds in play; the SLPS-25162 patch if they get that image).
+- Cleanup afterwards (~6.1 GB): test_j.iso, work/build, work/release (patch is on GitHub), captures t11/rel11.
+  Kept: the original .iso, work/disc, work/audio, captures/pcsx2.
 
 ## 2026-12-07 (cleanup after release, approved by the user)
 - Deleted (~7.8 GB): test_j.iso (rebuild: python -X utf8 tools/build.py test_j.iso), work/build, work/release
