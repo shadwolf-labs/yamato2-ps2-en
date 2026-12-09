@@ -52,6 +52,8 @@ Same BEC engine as game 1: read ../Game 1/NOTES.md for the formats. Only what di
   バンダイビジュアル (1bc0). Sampling reads one texel past a rect: keep new rects 2+ px from other pictures.
 - Copyright line y 395-413: (c) 1ac0 (192,236) at x 161 and 279, 東北新社 1bc0 (94,236), BANDAI 1bc0
   (2,200), 2005 1bc0 (102,200). Options screen header オプション: 1cc0 (110,62)-(202,78).
+- ヤマト logo: 1ac0 pieces drawn at x 260-522, y 41-179. Free picture space left (after 1.1): 1cc0 x 84..254
+  rows 163..170 only; 1bc0 x 124..166 rows 216..234. English series line: 1cc0 (84,145) 170x16, drawn x 306-476 y 24.
 
 ## Movie player and subtitles (tools/moviesubs.py, ported 2026-12-05)
 - Path table at $63F520 (0x40 per entry): 0 SCEN_OPB, 1-5 SCEN_G-K, 6-10 REM_08-12, 11 REM_15, 12 SCEN_Y02,

@@ -94,3 +94,10 @@ shouts; elsewhere -さん stays "Mr." (decision 6, GLOSSARY). Reverse: tools/mov
 (4...1). The only other number runs on the disc are story text boxes (b07 "7...1...9...2..." code read off a note,
 b08 "...15... 20... ...25 of them!!" missile count): one Japanese message each, shown whole the same way in
 Japanese; left as they are (user confirmed 2026-12-06). Reverse: tools/movies_src.py, rerun it, rebuild.
+
+23. **English series title on the title screen** (2026-12-08, user's request, as game 1): "SPACE BATTLESHIP
+YAMATO" in a small line centred above the ヤマト logo (x 391, y 24); the Japanese logo stays. Room for it: the
+right "(c)" and "BANDAI" of the copyright line are now one piece (original pixels, in the unused
+バンダイビジュアル spot), so the right "(c)" packet draws the line. The free picture band is 170 px wide, so the
+line is DejaVu Sans Bold 12 px squeezed to 88 % (game 1: 13 px). Released as 1.1. Reverse/move: SERIES block in
+tools/title2.py (SERIES_X/SERIES_Y; drop the block to remove it).

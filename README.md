@@ -4,7 +4,7 @@ An English fan translation of *Uchuu Senkan Yamato: Ankoku Seidan Teikoku no Gya
 "Space Battleship Yamato: Counterattack of the Dark Nebula Empire", Bandai / BEC, 2005, SLPS-25161) for the Sony
 PlayStation 2, by **shadwolf-labs**. The second game of the PS2 trilogy, adapting the film *Be Forever Yamato*.
 
-**Current version: 1.0** (7 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.1** (8 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -17,7 +17,8 @@ PlayStation 2, by **shadwolf-labs**. The second game of the PS2 trilogy, adaptin
 - All story dialogue and the dialogue history screen
 - Menus, battle and system text: fleet organization, battle menus and help lines, comm reports, ground combat,
   mission briefings, save/load and carry-over screens, the extras
-- Pictures with Japanese text, redrawn in English: the title screen ("Counterattack of the Dark Nebula Empire"),
+- Pictures with Japanese text, redrawn in English: the title screen ("Counterattack of the Dark Nebula Empire",
+  with "Space Battleship Yamato" above the logo),
   scene captions and character introductions, "story so far" recap pages, reinforcement cards, mission banners,
   training manual pages, memory-mission narration cards, ground-combat help pages and floor maps, Game Over screens
 - English subtitles for every voiced story movie and for the battle radio voices (songs are not subtitled)
@@ -33,7 +34,7 @@ The patch applies to the Redump image of the first-press limited edition (Shokai
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Ankoku Seidan Teikoku no Gyakushuu (Japan) (Shokai Genteiban).iso` | `Uchuu.Senkan.Yamato.-.Ankoku.Seidan.Teikoku.no.Gyakushuu.Japan.Shokai.Genteiban.English.1.0.xdelta` |
+| `Uchuu Senkan Yamato - Ankoku Seidan Teikoku no Gyakushuu (Japan) (Shokai Genteiban).iso` | `Uchuu.Senkan.Yamato.-.Ankoku.Seidan.Teikoku.no.Gyakushuu.Japan.Shokai.Genteiban.English.1.1.xdelta` |
 
 Apply it with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta patcher. The
 patch refuses a file that is not the right image.
@@ -75,4 +76,5 @@ affiliated with the rights holders. Please own the original game.
 
 ## Version history
 
+- **1.1** (2026-12-08): "Space Battleship Yamato" in English on the title screen, above the logo.
 - **1.0** (2026-12-07): first release.

@@ -1,5 +1,15 @@
 # Progress (game 2)
 
+## 2026-12-08 (release 1.1, asked by the user)
+- Finished: "SPACE BATTLESHIP YAMATO" in English above the ヤマト logo on the title screen (both title screens),
+  as game 1 has it (the user's game 1 request had not been carried over; DECISIONS 23). Seen in PCSX2 on the
+  release disc (captures/rel11/title.png); README screenshot replaced. Release 1.1 (tools/release.py 1.1):
+  patch 113.1 MB, applied to the Redump image it gives the translated disc exactly (CRC32 26C668AE, MD5
+  e092241835aa9e3079ecaa099bb6a6d4). Pushed and published as v1.1 on GitHub.
+- Learned: the title sheets are almost full; the line had to be squeezed (12 px at 88 %). Free space left: NOTES.md.
+- Not seen: the after-clearing title screen (title3), which gets the same edit (atlas preview checked only).
+- Next: unchanged (fixes the user finds in play; the SLPS-25162 patch if they get that image).
+
 ## 2026-12-07 (cleanup after release, approved by the user)
 - Deleted (~7.8 GB): test_j.iso (rebuild: python -X utf8 tools/build.py test_j.iso), work/build, work/release
   (patch is on GitHub), work/review, every captures folder except pcsx2, the Kotoba-Whisper model, scratch files.
