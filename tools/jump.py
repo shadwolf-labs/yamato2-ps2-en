@@ -43,29 +43,23 @@ def scenes(arch=None):
 def apply(a, scene):
     """SCENE: number, scene name, or any DATA11 sub-file name (e.g. a00_m): then table entry 0 is pointed at
     that file and played."""
-    if isinstance(scene, str) and scene.startswith("newgame:"):
-        # New Game from the title starts at stage N: the battle flow (dat/sbattle.dat) sets its stage
-        # counter, script variable 0x8B, to 0 on a new game ("0b 00 8b 00, 0"; 20 = game 3's c-chapters);
-        # every stage table is read through it. Game 2's stage:N battles (slot 0 swapped) come up with no
-        # ships, so the battle menu never opens; this keeps the game's own stage number
-        n = int(scene[8:])
+    if isinstance(scene, str) and scene.startswith(("newgame:", "stage:")):
+        # test discs: the battle flow (dat/sbattle.dat) runs stage N's mission script and map first. Its stage
+        # counter (script variable 0x8B) is 0 on New Game and 1 after the first save; the script comes from
+        # +0xD1C [counter], the map from +0x1024 [counter] (= +0x1028 [counter-1]): map N belongs with script
+        # N+1 (map 1 spb02 with sss_b02). So slots 0 and 1 get script N+1 and map slot 0 gets map N: the
+        # chapter plays, saves, plays again, then the battle (game 1: +0x990 / +0xB88).
+        #   stage:N    the title is skipped: no New Game, so no fleet (game 2: the battle has no ships)
+        #   newgame:N  the title stays: New Game sets up the fleet, then stage N (use this for battles)
+        # Setting the counter itself does not work: after the save the game comes back with counter 1.
+        n = int(scene.split(":")[1])
         sb = bytearray(a.read("dat/sbattle.dat"))
-        op = struct.pack("<II", 0x008B000B, 0)
-        at = sb.find(op)
-        assert at > 0 and at % 4 == 0 and sb.find(op, at + 1) < 0, "sbattle.dat: stage reset not found once"
-        struct.pack_into("<I", sb, at + 4, n)
-        a.replace("dat/sbattle.dat", bytes(sb))
-        return -1, scene
-    if isinstance(scene, str) and scene.startswith("stage:"):
-        # test discs: the battle flow (dat/sbattle.dat) starts straight away and its first stage uses stage N's
-        # mission script and map, both tables indexed by the stage. Game 2: scripts sss_bNN at +0xD1C, maps at
-        # +0x1028 (0 hm0start, 1 spb02, 2 hm1start, 3 spb04 ...; game 1: +0x990 / +0xB88); slots 0 and 1 get N's
-        n = int(scene[6:])
-        sb = bytearray(a.read("dat/sbattle.dat"))
-        for tab in (0xD1C, 0x1028):
+        for tab, src in ((0xD1C, n + 1), (0x1028, n)):
             for slot in (0, 1):
-                struct.pack_into("<I", sb, tab + 4 * slot, struct.unpack_from("<I", sb, tab + 4 * n)[0])
+                struct.pack_into("<I", sb, tab + 4 * slot, struct.unpack_from("<I", sb, tab + 4 * src)[0])
         a.replace("dat/sbattle.dat", bytes(sb))
+        if scene.startswith("newgame:"):
+            return -1, scene
         scene = "screen:sbattle"
     if isinstance(scene, str) and scene.startswith("screen:"):
         # a screen (not a scene): the boot script's title entry loads it directly, e.g. screen:gameover

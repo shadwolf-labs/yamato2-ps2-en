@@ -1,5 +1,17 @@
 # Progress (game 2)
 
+## 2026-12-12 (battle menu aligned with games 1-3, user's list)
+- Finished: 補給 / 撤退と回収 = "Resupply\nRecall" (user, for overflow); the Wave-Motion Gun warning says "can't be
+  used"; game 1's short-label space fix ported (build.py HARD_SHORT/SHORT_SPACES, entext {_}) for dat/sp[abcd]NN.dat.
+  Memory check in a battle (captures/b5/sat.ee): "Resupply / Recall", the new warning, "Unit_1", "Flagship",
+  "Unit_1,_ship_2,_sunk!!" (_ = blank letter record). test_j.iso rebuilt normally, isocheck OK.
+- Didn't work: a screenshot of the Comm Report and the Formation menu. Every jumped battle (stage:1, newgame:1,
+  newgame:12 Saturn) loads the map and mission banner but has no ships, so the main menu never opens and no
+  Comm Report comes. jump.py's script/map pairing was one off (fixed: script N+1 with map N), that wasn't it.
+  Details and the next lead (dat/default.dat, the fleet setup in sbattle.dat) in NOTES.md.
+- For the user: a memory-card save just before any space battle (copied into the project, not taken from
+  their PCSX2 folder) would give the screenshot at once.
+
 ## 2026-12-12 (battle Formation menu, user's report from game 3)
 - Finished: the battle main menu's Formation tab was still Japanese (user's game 3 screenshot, ../Game 3/issue;
   game 2 has the same battle files). The 7 lines per battle file we thought were never shown (formation names,

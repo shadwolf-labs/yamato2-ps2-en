@@ -98,15 +98,24 @@ Same BEC engine as game 1: read ../Game 1/NOTES.md for the formats. Only what di
   In memory the block sits 0x70 bytes off from a straight copy of the file: don't compute addresses from a
   Japanese match, find the English records instead.
 - Not yet seen on screen: no automated route to a space battle with ships (below).
+- Short labels: game 1's HARD_SHORT fix ported (build.py; entext {_}): in battle files dat/sp[abcd]NN.dat,
+  English of up to 24 characters without a line break gets its spaces as blank glyph-0 records, so the Comm
+  Report sender line keeps them. Memory check (captures/b5/sat.ee): "Unit_1", "Unit_1,_ship_2,_sunk!!",
+  "Flagship" (_ = blank record). Not seen on screen.
 
 ## Battle flow and test jumps (2026-12-12)
 - dat/sbattle.dat stage counter = script variable 0x8B, set to 0 on New Game ("0b 00 8b 00, 0"; 0x14 = game 3's
-  c-chapters). Script = table +0xD1C [counter], map = table +0x1024 [counter], i.e. +0x1028 [counter-1]:
-  script b02 goes with spb02, b01 with hm0start (ground).
-- jump.py stage:N pairs script N with +0x1028[N] (one off): those battles come up with no ships and the main
-  menu never opens. jump.py newgame:N keeps the title and starts New Game at counter N (correct pairing):
-  newgame:2 plays b02 (Kazan) and offers Organize Fleet, but after its save the game went to the b01 ground
-  stage, not a space battle. Training is not on the title menu of a fresh game.
+  c-chapters; two more counters 0f:0b/0f:10 set beside it). Script = table +0xD1C [counter], map = table
+  +0x1024 [counter], i.e. +0x1028 [counter-1]: script b02 goes with spb02, b01 with hm0start (ground).
+  After the save screen the flow reloads 0x8B (from 0x0F, at +0x144/+0x164): patching the New Game values
+  (all three, and 0f:0e) still came back with counter 1, so jump.py swaps table slots instead.
+- jump.py stage:N / newgame:N now pair script N+1 with map N (the old stage:N used script N: wrong mission
+  for the map). Both reach the battle (stage:1 / newgame:1 = spb02 "Destroy the pursuing fleet!!",
+  newgame:12 = spd04 Saturn), but no ships appear and the main menu (Square) never opens, even after a real
+  New Game. In game 3 "Organize Fleet" shows a proposal screen first; in game 2 it goes straight to the save.
+  The flow runs dat/default.dat (a default fleet?) at +0x444 under conditions at +0x3F8/+0x404 (var 0x85 vs
+  0x8B, var 3 bit 31) that the jumps may miss: the next thing to look at. Training is not on the title menu
+  of a fresh game. A real save before a battle would avoid all this.
 
 ## Picture sweep (tools/sweep.py) and Game Over layers
 - psm 0 "32-bit" entries hold one of: a true 32-bit picture, a packed 4-bit one (2W x 4H, vrm.unswizzle4) or

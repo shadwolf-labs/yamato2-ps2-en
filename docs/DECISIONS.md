@@ -101,3 +101,9 @@ right "(c)" and "BANDAI" of the copyright line are now one piece (original pixel
 バンダイビジュアル spot), so the right "(c)" packet draws the line. The free picture band is 170 px wide, so the
 line is DejaVu Sans Bold 12 px squeezed to 88 % (game 1: 13 px). Released as 1.1. Reverse/move: SERIES block in
 tools/title2.py (SERIES_X/SERIES_Y; drop the block to remove it).
+
+24. **Battle Formation menu wording** (2026-12-12, user's choices, aligned with games 1-3): 補給 / 撤退と回収 =
+"Resupply / Recall" (user: "Retreat & Recall" risks overflowing); 現在のフォーメーションでは波動砲を使用することが
+できません = "The Wave-Motion Gun can't be used / in the current formation." ("used" = 使用, as the help line "The
+Wave-Motion Gun can be used."). Short battle labels get hard spaces (game 1's HARD_SHORT, NOTES.md). Reverse:
+script/en/game1.json spa01:3ccf60, battle2.json spa01:402d60; HARD_SHORT = 0 in tools/build.py.
