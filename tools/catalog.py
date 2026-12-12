@@ -213,6 +213,32 @@ def relative_tables(sub, msgs):
     for m in msgs:
         if m.get("ptrs"):
             m["ptr"] = m["ptrs"][0][0]
+    lone_words(sub, msgs)
+
+
+def lone_words(sub, msgs, near=0x1000):
+    """A message still without a pointer whose own word stands alone (or in a pair) shortly before it,
+    as an offset from a base that 20+ messages of this file already use: battle files' Formation menu
+    lists (ウィング隊形 ..., 楔形陣形 ...), 補給 / 撤退と回収 and the 'can't fire the Wave-Motion Gun in this
+    formation' line (one word 0x10 before each, base 0x372170 in game 2). Only a single hit counts."""
+    known = collections.Counter(b for m in msgs for _, b in m.get("ptrs", ()))
+    bases = [int(b, 16) for b, k in known.items() if k >= 20]
+    for m in msgs:
+        if m["ptr"] is not None or m.get("ptrs"):
+            continue
+        o = int(m["off"], 16)
+        hits = []
+        for b in bases:
+            v = struct.pack("<I", (o - b) & 0xFFFFFFFF)
+            p = sub.find(v, max(0, o - near), o)
+            while p != -1:
+                if p % 4 == 0:
+                    hits.append((p, b))
+                p = sub.find(v, p + 1, o)
+        if len(hits) == 1:
+            p, b = hits[0]
+            m["ptrs"] = [["%x" % p, "%x" % b]]
+            m["ptr"] = "%x" % p
 
 
 def main():

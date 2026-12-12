@@ -89,6 +89,25 @@ Same BEC engine as game 1: read ../Game 1/NOTES.md for the formats. Only what di
   (controls), b07_62_b (Caution), maps hmm02_0 (b07_02_b, black when jumped to directly) and hmm03_0
   (b10_05_b).
 
+## Battle Formation menu (fixed 2026-12-12)
+- The 7 battle-file lines once listed as "no pointer" ARE shown: the main menu's Formation tab (ウィング隊形 ...
+  / 楔形陣形 ..., 補給 / 撤退と回収, "can't fire the Wave-Motion Gun in this formation", Unit 3-5). Each has a
+  lone table word (or a pair) shortly before it, offset from a block base already used by 20+ messages
+  (spa01: words at +0x3CB470/74, +0x3CCF50, +0x402D50, base 0x372170). tools/catalog.lone_words finds them.
+- Checked by memory dump (captures/form12/battle.ee): every word + the block's address gives the English.
+  In memory the block sits 0x70 bytes off from a straight copy of the file: don't compute addresses from a
+  Japanese match, find the English records instead.
+- Not yet seen on screen: no automated route to a space battle with ships (below).
+
+## Battle flow and test jumps (2026-12-12)
+- dat/sbattle.dat stage counter = script variable 0x8B, set to 0 on New Game ("0b 00 8b 00, 0"; 0x14 = game 3's
+  c-chapters). Script = table +0xD1C [counter], map = table +0x1024 [counter], i.e. +0x1028 [counter-1]:
+  script b02 goes with spb02, b01 with hm0start (ground).
+- jump.py stage:N pairs script N with +0x1028[N] (one off): those battles come up with no ships and the main
+  menu never opens. jump.py newgame:N keeps the title and starts New Game at counter N (correct pairing):
+  newgame:2 plays b02 (Kazan) and offers Organize Fleet, but after its save the game went to the b01 ground
+  stage, not a space battle. Training is not on the title menu of a fresh game.
+
 ## Picture sweep (tools/sweep.py) and Game Over layers
 - psm 0 "32-bit" entries hold one of: a true 32-bit picture, a packed 4-bit one (2W x 4H, vrm.unswizzle4) or
   an 8-bit swizzled one (2W x 2H, vrm.swz8_index, 256-colour palette): pick the reading with least noise.

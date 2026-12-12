@@ -43,6 +43,19 @@ def scenes(arch=None):
 def apply(a, scene):
     """SCENE: number, scene name, or any DATA11 sub-file name (e.g. a00_m): then table entry 0 is pointed at
     that file and played."""
+    if isinstance(scene, str) and scene.startswith("newgame:"):
+        # New Game from the title starts at stage N: the battle flow (dat/sbattle.dat) sets its stage
+        # counter, script variable 0x8B, to 0 on a new game ("0b 00 8b 00, 0"; 20 = game 3's c-chapters);
+        # every stage table is read through it. Game 2's stage:N battles (slot 0 swapped) come up with no
+        # ships, so the battle menu never opens; this keeps the game's own stage number
+        n = int(scene[8:])
+        sb = bytearray(a.read("dat/sbattle.dat"))
+        op = struct.pack("<II", 0x008B000B, 0)
+        at = sb.find(op)
+        assert at > 0 and at % 4 == 0 and sb.find(op, at + 1) < 0, "sbattle.dat: stage reset not found once"
+        struct.pack_into("<I", sb, at + 4, n)
+        a.replace("dat/sbattle.dat", bytes(sb))
+        return -1, scene
     if isinstance(scene, str) and scene.startswith("stage:"):
         # test discs: the battle flow (dat/sbattle.dat) starts straight away and its first stage uses stage N's
         # mission script and map, both tables indexed by the stage. Game 2: scripts sss_bNN at +0xD1C, maps at

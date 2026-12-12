@@ -1,5 +1,20 @@
 # Progress (game 2)
 
+## 2026-12-12 (battle Formation menu, user's report from game 3)
+- Finished: the battle main menu's Formation tab was still Japanese (user's game 3 screenshot, ../Game 3/issue;
+  game 2 has the same battle files). The 7 lines per battle file we thought were never shown (formation names,
+  Resupply / Retreat & Recall, "can't fire the Wave-Motion Gun in this formation", Unit 3-5) had pointers the
+  catalogue missed (lone table words). tools/catalog.py lone_words finds them: 126 messages (7 x 18 files)
+  placed, nothing else changed, 0 messages left without a pointer. English was already in the script (game 1's).
+- Checked: memory dump in a battle (captures/form12): the menu's pointers give "Wing / Multi / Tandem / Solid",
+  "Wedge / Wall / Line / Hexagon", "Resupply / Retreat&Recall", "The Wave-Motion Gun can't be fired in the current
+  formation.", Unit 1-5. Not yet seen on screen (no automated way into a battle with ships, NOTES.md).
+- Learned: jump.py stage:N pairs each script with the wrong map (one off), hence the shipless battles; new test
+  option newgame:N (NOTES.md "Battle flow and test jumps").
+- Same gap in games 1 and 3 (both list these 7 lines as unplaced): game 3's catalog.py needs the same pass.
+- test_j.iso rebuilt normally (no jump).
+- Next: the user decides whether to release 1.2 (and fix games 1/3); a look at the Formation tab in their play.
+
 ## 2026-12-08 (release 1.1, asked by the user)
 - Finished: "SPACE BATTLESHIP YAMATO" in English above the ヤマト logo on the title screen (both title screens),
   as game 1 has it (the user's game 1 request had not been carried over; DECISIONS 23). Seen in PCSX2 on the
