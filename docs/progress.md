@@ -1,5 +1,10 @@
 # Progress (game 2)
 
+## 2026-12-12 (cleanup after 1.2, asked by the user)
+- Deleted (~7.8 GB): test_j.iso (rebuild: python -X utf8 tools/build.py test_j.iso), work/build, work/release
+  (patch is on GitHub), every captures folder except pcsx2, all PCSX2 save states (made from test discs), scratch files.
+  Kept: the original .iso, work/disc, work/audio, captures/pcsx2.
+
 ## 2026-12-12 (release 1.2, asked by the user)
 - Finished: tools/release.py 1.2: patch 114.3 MB; applied to the Redump image it gives the translated disc exactly
   (CRC32 2C90B87C, MD5 b1a6a6c53c424c47ca72f7196d3f4f0e). Release disc boots to the English title
