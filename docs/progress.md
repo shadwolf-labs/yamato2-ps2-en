@@ -1,5 +1,12 @@
 # Progress (game 2)
 
+## 2026-12-12 (release 1.2, asked by the user)
+- Finished: tools/release.py 1.2: patch 114.3 MB; applied to the Redump image it gives the translated disc exactly
+  (CRC32 2C90B87C, MD5 b1a6a6c53c424c47ca72f7196d3f4f0e). Release disc boots to the English title
+  (captures/rel12/title.png). README 1.2. Pushed and published as v1.2 on GitHub.
+- Still not seen on screen: the Formation tab and the Comm Report sender line (memory checks only).
+- Next: the user's look at the Formation tab in play; games 1 and 3 have the same gap.
+
 ## 2026-12-12 (battle menu aligned with games 1-3, user's list)
 - Finished: 補給 / 撤退と回収 = "Resupply\nRecall" (user, for overflow); the Wave-Motion Gun warning says "can't be
   used"; game 1's short-label space fix ported (build.py HARD_SHORT/SHORT_SPACES, entext {_}) for dat/sp[abcd]NN.dat.

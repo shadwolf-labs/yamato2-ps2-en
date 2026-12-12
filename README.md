@@ -4,7 +4,7 @@ An English fan translation of *Uchuu Senkan Yamato: Ankoku Seidan Teikoku no Gya
 "Space Battleship Yamato: Counterattack of the Dark Nebula Empire", Bandai / BEC, 2005, SLPS-25161) for the Sony
 PlayStation 2, by **shadwolf-labs**. The second game of the PS2 trilogy, adapting the film *Be Forever Yamato*.
 
-**Current version: 1.1** (8 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.2** (12 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -34,7 +34,7 @@ The patch applies to the Redump image of the first-press limited edition (Shokai
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Ankoku Seidan Teikoku no Gyakushuu (Japan) (Shokai Genteiban).iso` | `Uchuu.Senkan.Yamato.-.Ankoku.Seidan.Teikoku.no.Gyakushuu.Japan.Shokai.Genteiban.English.1.1.xdelta` |
+| `Uchuu Senkan Yamato - Ankoku Seidan Teikoku no Gyakushuu (Japan) (Shokai Genteiban).iso` | `Uchuu.Senkan.Yamato.-.Ankoku.Seidan.Teikoku.no.Gyakushuu.Japan.Shokai.Genteiban.English.1.2.xdelta` |
 
 Apply it with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta patcher. The
 patch refuses a file that is not the right image.
@@ -76,5 +76,7 @@ affiliated with the rights holders. Please own the original game.
 
 ## Version history
 
+- **1.2** (2026-12-12): the battle menu's Formation tab in English (formation names, Resupply / Recall,
+  the Wave-Motion Gun formation warning, unit labels); spaces kept in short battle labels (Comm Report sender line).
 - **1.1** (2026-12-08): "Space Battleship Yamato" in English on the title screen, above the logo.
 - **1.0** (2026-12-07): first release.
