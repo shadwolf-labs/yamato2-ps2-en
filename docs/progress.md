@@ -1,5 +1,12 @@
 # Progress (game 2)
 
+## 2026-12-13 (release 1.3, asked by the user)
+- User checked the narration lines in PCSX2 (play copy captures/pcsx2_play: sound and controller on, PINE off; made
+  from captures/pcsx2, settings as game 1's play copy) and approved. tools/release.py 1.3: patch 114.3 MB; applied to the
+  Redump image it gives the translated disc exactly (CRC32 29D8406F, MD5 6631f1247966443ea9f15eb859e7a272); test_j.iso
+  is that disc. README 1.3. Pushed and published as v1.3 on GitHub.
+- Next: the cast messages and the after-clearing title narration are still not seen on screen (need a cleared save).
+
 ## 2026-12-13 (narration subtitles and dialogue logs, from game 1's report docs/prompt_for_game2_3_narration.md there)
 - Found: voice clips the game plays with no text on screen. Voices start only through script command 0x63 (the
   program calls the voice start $17A200 from nowhere else). Every play command of N01 (file 93) and F00 (file 25)

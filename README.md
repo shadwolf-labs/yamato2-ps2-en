@@ -4,7 +4,7 @@ An English fan translation of *Uchuu Senkan Yamato: Ankoku Seidan Teikoku no Gya
 "Space Battleship Yamato: Counterattack of the Dark Nebula Empire", Bandai / BEC, 2005, SLPS-25161) for the Sony
 PlayStation 2, by **shadwolf-labs**. The second game of the PS2 trilogy, adapting the film *Be Forever Yamato*.
 
-**Current version: 1.2** (12 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.3** (13 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -15,6 +15,8 @@ PlayStation 2, by **shadwolf-labs**. The second game of the PS2 trilogy, adaptin
 ## Translated
 
 - All story dialogue and the dialogue history screen
+- Narration the game speaks with no text on screen (the title screen, the opening of chapter 0) and the
+  voice cast's messages in the extras: English lines at the top of the screen, timed to the voice
 - Menus, battle and system text: fleet organization, battle menus and help lines, comm reports, ground combat,
   mission briefings, save/load and carry-over screens, the extras
 - Pictures with Japanese text, redrawn in English: the title screen ("Counterattack of the Dark Nebula Empire",
@@ -34,7 +36,7 @@ The patch applies to the Redump image of the first-press limited edition (Shokai
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Ankoku Seidan Teikoku no Gyakushuu (Japan) (Shokai Genteiban).iso` | `Uchuu.Senkan.Yamato.-.Ankoku.Seidan.Teikoku.no.Gyakushuu.Japan.Shokai.Genteiban.English.1.2.xdelta` |
+| `Uchuu Senkan Yamato - Ankoku Seidan Teikoku no Gyakushuu (Japan) (Shokai Genteiban).iso` | `Uchuu.Senkan.Yamato.-.Ankoku.Seidan.Teikoku.no.Gyakushuu.Japan.Shokai.Genteiban.English.1.3.xdelta` |
 
 Apply it with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta patcher. The
 patch refuses a file that is not the right image.
@@ -76,6 +78,8 @@ affiliated with the rights holders. Please own the original game.
 
 ## Version history
 
+- **1.3** (2026-12-13): English for the narration voiced with no text on screen (title screen, chapter 0
+  opening) and for the voice cast's messages in the extras; dialogue history: more rows use the scene's own English.
 - **1.2** (2026-12-12): the battle menu's Formation tab in English (formation names, Resupply / Recall,
   the Wave-Motion Gun formation warning, unit labels); spaces kept in short battle labels (Comm Report sender line).
 - **1.1** (2026-12-08): "Space Battleship Yamato" in English on the title screen, above the logo.
