@@ -11,7 +11,7 @@ Which clips (every play command of N01 / F00 in every scene file; NOTES.md "Narr
   clearing (title3.dat). All at the very top (TOP).
 - N01 0, 2, 4: the prologue narration of chapter 0 (b00_00_s, b00_01_s, b00_03_s), under the top band (BAR).
 - Not subtitled: N01 50-53, 59-61 (memory missions d04/d05: the scene shows the same narration as a full-page
-  English story card, uen/story20-26); the other 23 played N01 clips have no speech (sound effects; Whisper with
+  English story card, uen/story20-26); the other 27 played N01 clips have no speech (sound effects; Whisper with
   voice separation + voice detection hears nothing); the unplayed clips.
 
   python -X utf8 -I tools/narr_make.py
@@ -37,15 +37,15 @@ STIR = "And at times, these stirrings of life disturb the peace of the universe.
 EN = {
     "F00_011": ("title screen", TOP, [
         (0.0, 7.9, VAST),
-        (9.8, 18.9, [STIR, "148,000 light-years from Earth,"]),
-        (19.0, 27.4, ["the war with the mysterious foe that attacked Iscandar,",
-                      "the Dark Nebula Empire, was ended by the Yamato and Dessler."]),
-        (28.4, 33.8, ["And now, Earth seemed to have found its peace once more."])]),
+        (9.8, 18.9, [STIR, "148,000 light-years from Earth, the war with the mysterious enemy"]),
+        (19.0, 27.4, ["that attacked Iscandar, the Dark Nebula Empire,",       # as the movie REM_15's subtitles
+                      "was brought to an end by the Yamato and Dessler."]),
+        (28.4, 33.8, ["And now, Earth seemed to have regained", "its peaceful way of life once more."])]),
     "F00_012": ("title screen after clearing (title3)", TOP, [
         (0.0, 7.5, VAST),
         (8.8, 18.3, [STIR, "Now, some four million light-years from Earth,"]),
-        (19.0, 28.2, ["the Yamato pressed on to the white galaxy behind the dark nebula,",
-                      "to find the home planet of its enemy, the Dark Nebula Empire."])]),
+        (19.0, 28.2, ["the Yamato pressed on to the White Galaxy behind the dark nebula,",
+                      "to find the home planet of the enemy, the Dark Nebula Empire."])]),
     "N01_000": ("chapter 0 opening (b00_00_s)", BAR, [
         (0.0, 8.0, VAST),
         (9.8, 14.8, [STIR])]),

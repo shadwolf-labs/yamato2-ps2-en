@@ -3,26 +3,32 @@
 ## 2026-12-13 (narration subtitles and dialogue logs, from game 1's report docs/prompt_for_game2_3_narration.md there)
 - Found: voice clips the game plays with no text on screen. Voices start only through script command 0x63 (the
   program calls the voice start $17A200 from nowhere else). Every play command of N01 (file 93) and F00 (file 25)
-  in every scene file scanned (C:/Users/.../scratchpad scan, same method as game 1's narr_usage.py): N01 has 67
+  in every scene file scanned (a one-off scan, same method as game 1's narr_usage.py): N01 has 67
   clips, 37 played; F00's 13 clips play on the title screens and in Extras.
 - Transcribed (Whisper large-v2, CPU: the graphics card was busy with another session): F00 0-10 = cast messages
   (Extras), F00 11 = title-screen narration (seen playing live: captures/narr/title, value 0x90e), F00 12 = the
   after-clearing title's narration; N01 0, 2, 4 = chapter 0 prologue (N01 2 seen playing over an empty
   starfield, captures/narr/ng2); N01 50-53, 59-61 = the memory-mission narration, already shown as the English
-  story cards uen/story20-26 (no line, as in game 1); the other 23 played N01 clips: Whisper hears only its stock
+  story cards uen/story20-26 (no line, as in game 1); the other 27 played N01 clips: Whisper hears only its stock
   phrases (no speech; steady loud sound: probably effects).
-- Done (not yet seen on screen): tools/narrsubs.py ported (game 2 addresses: object alloc $14C7D0, memset
+- Done: tools/narrsubs.py ported (game 2 addresses: object alloc $14C7D0, memset
   $19D854, voice busy -0x5258(gp), owner $1D17B0), hooked into battlesubs.py / moviesubs.py as in game 1 (the
-  name-clash check included). tools/narr_make.py -> script/narration.json: 16 clips, 68 lines (title/Extras at
+  name-clash check included). tools/narr_make.py -> script/narration.json: 16 clips, 69 lines (title/Extras at
   y 8, story at y 80). Program block assembles.
 - Dialogue logs: tools/logmap.py got game 1's second pass: 144 more rows linked (1,685 of 1,813), none changed
   (checked against the old map); every log row with Japanese now has English (the last one, b06_m "うむ......").
-- Stopped by Claude Code for low memory (other sessions were running Whisper): the voice-separation check of
-  the 23 "no speech" clips, and the test-disc build. test_j.iso was not touched (still the 1.2 disc).
-- Next: rebuild test_j.iso (python -X utf8 tools/build.py test_j.iso) when memory allows; check in PCSX2 the
-  title screen (F00 11 line at the top: does it clash with "SPACE BATTLESHIP YAMATO" at y 24?), the chapter 0
-  opening and a cast message in Extras; re-run the voice-separation check; the user's review of the lines;
-  then ask about a 1.3 release.
+- First build and voice check were stopped for low memory (other sessions ran Whisper); redone at the user's go-ahead.
+- Checked in PCSX2 on test_j.iso: title screen (F00 11, lines at the very top, a clear gap above "SPACE
+  BATTLESHIP YAMATO": captures/narr/t2/sheet.jpg, t3/tops.png); chapter 0 opening after New Game (N01 0 and 2
+  over the starfield: captures/narr/c0/sheet0-1.jpg); b00_03_s by a jump disc (N01 4 under the Skip All bar:
+  captures/narr/c3/sheet.jpg). The movie after the title narration (REM_15) already had subtitles for the
+  same words: the title lines now use the movie's wording.
+- Voice check (Whisper + voice separation + voice detection) of the 27 doubtful N01 clips: no speech in any
+  (empty, or Whisper's stock phrases / a 0.4-0.6 s loop): not subtitled.
+- Not seen on screen: the cast messages (Extras is not on a fresh game's title menu; same code and position as
+  the title line), the after-clearing title (F00 12). test_j.iso rebuilt normally, isocheck OK.
+- Next: the user's review of the lines (script/narration.json; English in tools/narr_make.py); then ask about a
+  1.3 release.
 
 ## 2026-12-12 (final 1.2 disc rebuilt, asked by the user)
 - Finished: python -X utf8 tools/release.py 1.2 rebuilt the final translated disc as test_j.iso (CRC32 2C90B87C,
