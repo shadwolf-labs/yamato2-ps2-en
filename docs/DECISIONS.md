@@ -107,3 +107,12 @@ tools/title2.py (SERIES_X/SERIES_Y; drop the block to remove it).
 できません = "The Wave-Motion Gun can't be used / in the current formation." ("used" = 使用, as the help line "The
 Wave-Motion Gun can be used."). Short battle labels get hard spaces (game 1's HARD_SHORT, NOTES.md). Reverse:
 script/en/game1.json spa01:3ccf60, battle2.json spa01:402d60; HARD_SHORT = 0 in tools/build.py.
+
+25. **Narration and cast messages subtitled at the top of the screen** (2026-12-13, unattended, as game 1's
+user choice): title-screen narrations (F00 11, 12) and Extras cast messages (F00 0-10) at y 8, the chapter 0
+prologue narration (N01 0, 2, 4) at y 80. Memory-mission narration not subtitled (story cards show it). Cast
+names as the Extras cast list. Reverse: edit EN in tools/narr_make.py and rerun it, or build with
+YM_NARRSUBS=0 (no narration lines).
+26. **Dialogue-log second matching pass** (2026-12-13, from game 1): 144 log rows now take the scene line's
+English instead of their own row translation. Reverse: remove the second pass in tools/logmap.py, rerun it.
+

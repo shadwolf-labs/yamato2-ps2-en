@@ -126,3 +126,15 @@ Same BEC engine as game 1: read ../Game 1/NOTES.md for the formats. Only what di
   hgameove.dat (ground combat) uses hefego.vrm, whose 0x2040 sheet is identical at those spots.
 - hmenyu00.vrm (ground-combat HUD, loaded by hmenu_tl and hm0-7): オプション (1bc0 163,19-255,37), 援護中
   (1bc0 77,191-134,209), 次へ (1cc0 216,0-256,18) are cut by no packet in the disc files: drawn by code.
+
+## Narration subtitles (tools/narrsubs.py, 2026-12-13; game 1 NOTES.md has the design)
+- Voices start only from script command 0x63 (two callers of $17A200: $17A364, $17A44C). Voice-start word
+  $64FB3C (sector) / $64FB40 (file): run.py watch:64fb3c (a clip at sector 0, e.g. N01 0, is not reported).
+- N01.STR (file 93): 67 clips, table in each b/d scene file (b00_00_s has it); 37 played. F00.STR (file 25):
+  13 clips; 0-10 cast messages (omake.dat, clip from var 0x81), 11 title2.dat, 12 title3.dat (var 0x0B, not set
+  by the title script; was 11 on every boot seen).
+- Text objects: alloc $14C7D0 (game 1 $1481E8), memset $19D854 ($182B54). The draw code ($10B348 in game 1)
+  reads the owner (+0x130) only for flags 4/8; game 2's scenes have no system help line, so the template's
+  owner is a real script thread, $1D17B0 (owner of b00_01's dialogue objects).
+- Title and the first story scene have no text objects of their own (pool empty in captures/narr dumps).
+
