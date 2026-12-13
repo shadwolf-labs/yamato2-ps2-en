@@ -1,5 +1,10 @@
 # Progress (game 2)
 
+## 2026-12-12 (final 1.2 disc rebuilt, asked by the user)
+- Finished: python -X utf8 tools/release.py 1.2 rebuilt the final translated disc as test_j.iso (CRC32 2C90B87C,
+  MD5 b1a6a6c53c424c47ca72f7196d3f4f0e: identical to the published 1.2) and the patch in work/release (114.3 MB).
+- Next: unchanged (the user's look at the Formation tab in play).
+
 ## 2026-12-12 (cleanup after 1.2, asked by the user)
 - Deleted (~7.8 GB): test_j.iso (rebuild: python -X utf8 tools/build.py test_j.iso), work/build, work/release
   (patch is on GitHub), every captures folder except pcsx2, all PCSX2 save states (made from test discs), scratch files.
